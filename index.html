@@ -261,6 +261,16 @@
         </div>
 
         <h2 id="detail-title" class="font-serif text-[30px] font-semibold leading-tight text-espresso text-center mt-2">Product Name</h2>
+        <p id="detail-variant-subtitle" class="hidden text-center text-[12px] font-semibold text-terracotta mt-1"></p>
+
+        <!-- Product Varieties Selector (shown for multi-variety items like Pudding) -->
+        <div id="detail-variants-section" class="hidden mt-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <p class="text-[10.5px] font-bold uppercase tracking-[0.15em] text-terracotta">Choose Variety</p>
+            <span id="detail-variants-count" class="text-[11px] font-semibold text-espresso/55"></span>
+          </div>
+          <div id="detail-variants-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
 
         <div id="detail-pills" class="mt-5 grid grid-cols-4 gap-2.5"></div>
 
@@ -387,6 +397,9 @@
     const PRODUCT_IMAGES = {
       miniChoCake: 'images/minichoc.jpeg',
       puddingStrawberry: 'images/puddingStrawbeeryChoc.jpeg',
+      puddingMilkyChoc: 'images/pudding-milky-choc.jpeg',
+      puddingJelly: 'images/pudding-jelly.jpeg',
+      puddingLychee: 'images/puding-milky-choc.jpeg',
       velvetCocoa: '',
       roseCaramel: '',
       mochaReserve: '',
@@ -458,6 +471,7 @@
         min,
         id: r.name.toLowerCase(),
         name: r.name,
+        variantName: (r.variant || '').trim(),
         price,
         unit,
         category,
@@ -471,6 +485,35 @@
           { value: category.slice(0, 4).toUpperCase(), label: 'TYPE' }
         ]
       };
+    }
+
+    // Group rows with the same name + a `variant` column into one card with selectable varieties
+    function groupSheetProducts(list) {
+      const result = [];
+      const grouped = new Map();
+      list.forEach(item => {
+        if (!item.variantName) {
+          result.push(item);
+          return;
+        }
+        let parent = grouped.get(item.id);
+        if (!parent) {
+          parent = { ...item, variants: [] };
+          grouped.set(item.id, parent);
+          result.push(parent);
+        }
+        parent.variants.push({
+          id: item.variantName.toLowerCase().replace(/\s+/g, '-'),
+          name: item.variantName,
+          price: item.price,
+          soldOut: item.soldOut,
+          image: item.image,
+          description: item.description
+        });
+        parent.price = Math.min(parent.price, item.price);
+        parent.soldOut = parent.variants.every(v => v.soldOut);
+      });
+      return result;
     }
 
     const SAMPLE_PRODUCTS = [
@@ -492,20 +535,50 @@
         ]
       },
       {
-        id: 'pudding strawberry choc',
-        name: 'Pudding Strawberry Choc',
+        id: 'pudding cup',
+        name: 'Pudding Cup',
         price: 1.50,
         unit: 'CUP',
         min: 48,
         category: 'new',
         soldOut: false,
-        image: imgOrPlaceholder('puddingStrawberry', 'Pudding Strawberry', '#8F452E', '#E8B9A6'),
-        description: 'Strawberry chocolate pudding in a cup. Minimum order 48 cups.',
+        image: imgOrPlaceholder('puddingStrawberry', 'Pudding Cup', '#8F452E', '#E8B9A6'),
+        description: 'Chilled handcrafted pudding cups available in 4 delicious varieties. Minimum order 48 cups.',
         badges: [
           { value: '48', label: 'MIN' },
           { value: 'IN', label: 'STOCK' },
           { value: '24H', label: 'LEAD' },
-          { value: 'NEW', label: 'TYPE' }
+          { value: '4 FLAV', label: 'TYPES' }
+        ],
+        variants: [
+          {
+            id: 'strawberry-choc',
+            name: 'Strawberry Choc',
+            price: 1.50,
+            image: imgOrPlaceholder('puddingStrawberry', 'Strawberry Choc', '#8F452E', '#E8B9A6'),
+            description: 'Smooth chocolate pudding layered with refreshing ruby strawberry jelly and basil seeds. Minimum order 48 cups.'
+          },
+          {
+            id: 'milky-choc',
+            name: 'Milky Choc',
+            price: 1.50,
+            image: imgOrPlaceholder('puddingMilkyChoc', 'Milky Choc', '#6B3120', '#F4CFC6'),
+            description: 'Two-layer creamy milk & rich chocolate pudding topped with chocolate chips. Minimum order 48 cups.'
+          },
+          {
+            id: 'fruit-jelly',
+            name: 'Fruit Jelly',
+            price: 1.50,
+            image: imgOrPlaceholder('puddingJelly', 'Fruit Jelly', '#A95439', '#F7DFDA'),
+            description: 'Silky milky pudding studded with colourful fruity jellies for a light, refreshing bite. Minimum order 48 cups.'
+          },
+          {
+            id: 'milky-lychee',
+            name: 'Milky Lychee',
+            price: 1.50,
+            image: imgOrPlaceholder('puddingLychee', 'Milky Lychee', '#87402A', '#FBF3EA'),
+            description: 'Soft, creamy milk pudding topped with sweet, juicy lychee slices. Minimum order 48 cups.'
+          }
         ]
       },
       {
@@ -585,8 +658,30 @@
     let cart = loadJSON(STORAGE_CART, []);
     let activeCategory = 'all';
     let selectedProductId = null;
+    let selectedVariantId = null;
     let detailQty = 1;
     let likedProducts = new Set(loadJSON('sesudu_likes_v1', []));
+
+    function getProductVariant(product, variantId) {
+      if (!product || !product.variants || !product.variants.length) return null;
+      return product.variants.find(v => v.id === variantId) || product.variants[0];
+    }
+
+    function resolveCartItem(item) {
+      const p = products.find(x => x.id === item.id);
+      if (!p) return null;
+      const v = item.variantId ? getProductVariant(p, item.variantId) : null;
+      return {
+        product: p,
+        variant: v,
+        name: v ? `${p.name} (${v.name})` : p.name,
+        shortTitle: p.name,
+        variantLabel: v ? v.name : '',
+        price: v && typeof v.price === 'number' ? v.price : p.price,
+        image: (v && v.image) || p.image,
+        min: p.min || 1
+      };
+    }
 
     function loadJSON(key, fallback) {
       try {
@@ -642,7 +737,7 @@
       }
       if (SHEET_PRODUCTS_URL) {
         try {
-          products = (await fetchRows(SHEET_PRODUCTS_URL)).map(toProduct).filter(Boolean);
+          products = groupSheetProducts((await fetchRows(SHEET_PRODUCTS_URL)).map(toProduct).filter(Boolean));
           cart = cart.filter(c => products.some(p => p.id === c.id && !p.soldOut));
           cart.forEach(c => { c.qty = Math.max(c.qty, products.find(p => p.id === c.id).min); });
           saveState();
@@ -678,11 +773,11 @@
       let lines = [`Hi ${store.name}! I'd like to order:`, ''];
       let total = 0;
       cart.forEach(item => {
-        const p = products.find(x => x.id === item.id);
-        if (!p) return;
-        const sub = p.price * item.qty;
+        const resolved = resolveCartItem(item);
+        if (!resolved) return;
+        const sub = resolved.price * item.qty;
         total += sub;
-        lines.push(`• ${p.name} x${item.qty} — ${formatPrice(sub)}`);
+        lines.push(`• ${resolved.name} x${item.qty} — ${formatPrice(sub)}`);
       });
       lines.push('', `Total: ${formatPrice(total)}`, 'Please let me know how to proceed with payment. Thank you!');
       return lines.join('\n');
@@ -778,6 +873,7 @@
         }`;
 
         const badgeText = p.soldOut ? 'Sold Out' : (p.min > 1 ? `Min ${p.min}` : p.unit);
+        const hasVariants = Array.isArray(p.variants) && p.variants.length > 0;
 
         card.innerHTML = `
           <div class="relative w-full aspect-square rounded-[18px] overflow-hidden bg-espresso-deep/35 mb-2.5 ring-1 ring-cream/15">
@@ -785,15 +881,21 @@
             <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider backdrop-blur-md ${
               p.soldOut ? 'bg-espresso/85 text-blush-soft' : 'bg-cream/90 text-espresso'
             }">${esc(badgeText)}</span>
+            ${hasVariants ? `
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[9.5px] font-bold tracking-wide bg-espresso/85 text-cream backdrop-blur-md border border-blush/30 inline-flex items-center gap-1">
+                <i data-lucide="layers" class="w-2.5 h-2.5 text-blush"></i>
+                <span>${p.variants.length} Varieties</span>
+              </span>
+            ` : ''}
           </div>
           <h3 class="font-serif text-[16px] font-semibold leading-snug text-cream line-clamp-2 min-h-[40px] px-0.5">${esc(p.name)}</h3>
           <div class="mt-2.5 pt-2 border-t border-cream/10 flex items-center justify-between gap-2">
             <div>
               <div class="text-[14.5px] font-bold text-cream leading-none">${formatPrice(p.price)}</div>
-              <div class="text-[9.5px] font-medium text-blush-soft/80 tracking-wider uppercase mt-1">${esc(p.unit)}</div>
+              <div class="text-[9.5px] font-medium text-blush-soft/80 tracking-wider uppercase mt-1">${hasVariants ? `${p.variants.length} flavours · ${esc(p.unit)}` : esc(p.unit)}</div>
             </div>
-            <button data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to bag" ${p.soldOut ? 'disabled' : ''} class="disabled:opacity-30 tap-scale w-9 h-9 rounded-full bg-blush-soft text-espresso flex items-center justify-center shadow-md hover:bg-cream shrink-0 transition">
-              <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+            <button data-add="${esc(p.id)}" aria-label="${hasVariants ? 'Choose variety for ' : 'Add '}${esc(p.name)}" ${p.soldOut ? 'disabled' : ''} class="disabled:opacity-30 tap-scale w-9 h-9 rounded-full bg-blush-soft text-espresso flex items-center justify-center shadow-md hover:bg-cream shrink-0 transition">
+              <i data-lucide="${hasVariants ? 'sliders-horizontal' : 'plus'}" class="w-4 h-4 stroke-[2.3]"></i>
             </button>
           </div>
         `;
@@ -804,7 +906,8 @@
         });
         card.querySelector('[data-add]').addEventListener('click', (e) => {
           e.stopPropagation();
-          addToCart(p.id);
+          if (hasVariants) openProductDetail(p.id);
+          else addToCart(p.id);
         });
 
         grid.appendChild(card);
@@ -824,10 +927,70 @@
       lucide.createIcons();
     }
 
+    function renderDetailVariants(p) {
+      const section = document.getElementById('detail-variants-section');
+      const grid = document.getElementById('detail-variants-grid');
+      const countEl = document.getElementById('detail-variants-count');
+      const subEl = document.getElementById('detail-variant-subtitle');
+
+      if (!p.variants || !p.variants.length) {
+        section.classList.add('hidden');
+        subEl.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      subEl.classList.remove('hidden');
+      countEl.textContent = `${p.variants.length} options`;
+
+      const active = getProductVariant(p, selectedVariantId);
+      selectedVariantId = active.id;
+
+      document.getElementById('detail-image').src = active.image || p.image;
+      document.getElementById('detail-desc').textContent = active.description || p.description || 'Tap WhatsApp to chat with us for full specifications and availability.';
+      document.getElementById('detail-price').textContent = formatPrice(typeof active.price === 'number' ? active.price : p.price);
+      subEl.textContent = `Selected: ${active.name}`;
+
+      grid.innerHTML = '';
+      p.variants.forEach(v => {
+        const isSelected = v.id === selectedVariantId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = Boolean(v.soldOut);
+        btn.className = `tap-scale text-left rounded-[18px] p-2 transition-all border ${
+          isSelected
+            ? 'bg-espresso text-cream border-espresso ring-2 ring-terracotta/40 shadow-soft-btn'
+            : 'bg-cream/90 text-espresso border-espresso/10 hover:border-terracotta/40'
+        } ${v.soldOut ? 'opacity-50' : ''}`;
+
+        btn.innerHTML = `
+          <div class="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-espresso-mid/20 mb-2">
+            <img src="${esc(v.image || p.image)}" alt="${esc(v.name)}" class="w-full h-full object-cover" loading="lazy" />
+            ${isSelected ? `
+              <span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-cream text-espresso flex items-center justify-center shadow-md">
+                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2.8]"></i>
+              </span>
+            ` : ''}
+          </div>
+          <div class="px-0.5">
+            <div class="font-serif text-[13.5px] font-semibold leading-tight truncate">${esc(v.name)}</div>
+            <div class="text-[11px] font-bold mt-0.5 ${isSelected ? 'text-blush-soft' : 'text-terracotta'}">${v.soldOut ? 'Sold out' : formatPrice(typeof v.price === 'number' ? v.price : p.price)}</div>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          selectedVariantId = v.id;
+          renderDetailVariants(p);
+        });
+        grid.appendChild(btn);
+      });
+      lucide.createIcons();
+    }
+
     function openProductDetail(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
       selectedProductId = id;
+      selectedVariantId = p.variants && p.variants.length ? p.variants[0].id : null;
       detailQty = p.min || 1;
 
       document.getElementById('detail-image').src = p.image;
@@ -853,29 +1016,36 @@
         </div>
       `).join('');
 
+      renderDetailVariants(p);
       syncDetailHeart(id);
       document.getElementById('view-detail').classList.remove('hidden');
       lucide.createIcons();
     }
 
-    function addToCart(id, qtyToAdd) {
+    function addToCart(id, qtyToAdd, variantId = null) {
       const prod = products.find(p => p.id === id && !p.soldOut);
       if (!prod) return;
+      const v = variantId ? getProductVariant(prod, variantId) : (prod.variants && prod.variants.length ? prod.variants[0] : null);
+      if (v && v.soldOut) return;
+      const vId = v ? v.id : null;
       const min = prod.min || 1;
       const addQty = Math.max(1, qtyToAdd || min);
-      const existing = cart.find(x => x.id === id);
+      const existing = cart.find(x => x.id === id && (x.variantId || null) === vId);
       if (existing) existing.qty = Math.max(existing.qty + (qtyToAdd || 1), min);
-      else cart.push({ id, qty: Math.max(addQty, min) });
+      else cart.push({ id, variantId: vId, qty: Math.max(addQty, min) });
       saveState();
       syncCartBadges();
-      showToast(`Added ${prod.name} to bag`);
+      showToast(`Added ${v ? v.name : prod.name} to bag`);
     }
 
-    function updateCartQty(id, delta) {
-      const item = cart.find(x => x.id === id);
+    function updateCartQty(id, delta, variantId = null) {
+      const vId = variantId || null;
+      const item = cart.find(x => x.id === id && (x.variantId || null) === vId);
       if (!item) return;
       item.qty += delta;
-      if (item.qty < (products.find(p => p.id === id)?.min || 1)) cart = cart.filter(x => x.id !== id);
+      if (item.qty < (products.find(p => p.id === id)?.min || 1)) {
+        cart = cart.filter(x => !(x.id === id && (x.variantId || null) === vId));
+      }
       saveState();
       syncCartBadges();
       renderCartDrawer();
@@ -884,8 +1054,8 @@
     function syncCartBadges() {
       const count = cart.reduce((sum, x) => sum + x.qty, 0);
       const total = cart.reduce((sum, x) => {
-        const p = products.find(prod => prod.id === x.id);
-        return sum + (p ? p.price * x.qty : 0);
+        const resolved = resolveCartItem(x);
+        return sum + (resolved ? resolved.price * x.qty : 0);
       }, 0);
 
       document.getElementById('cart-badge-home').textContent = count;
@@ -914,17 +1084,18 @@
       } else {
         list.innerHTML = '';
         cart.forEach(item => {
-          const p = products.find(x => x.id === item.id);
-          if (!p) return;
-          total += p.price * item.qty;
+          const resolved = resolveCartItem(item);
+          if (!resolved) return;
+          total += resolved.price * item.qty;
           const row = document.createElement('div');
           row.className = 'flex items-center gap-3 p-2.5 rounded-2xl bg-blush-mist border border-espresso/8';
           row.innerHTML = `
-            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-espresso-mid/20 ring-1 ring-espresso/10" />
+            <img src="${esc(resolved.image)}" alt="${esc(resolved.name)}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-espresso-mid/20 ring-1 ring-espresso/10" />
             <div class="flex-1 min-w-0">
-              <div class="font-serif text-[14.5px] font-semibold leading-snug text-espresso truncate">${esc(p.name)}</div>
-              <div class="text-[11px] text-espresso/55">${formatPrice(p.price)} × ${item.qty}</div>
-              <div class="text-xs font-bold text-terracotta mt-0.5">${formatPrice(p.price * item.qty)}</div>
+              <div class="font-serif text-[14.5px] font-semibold leading-snug text-espresso truncate">${esc(resolved.shortTitle)}</div>
+              ${resolved.variantLabel ? `<div class="text-[11px] font-semibold text-terracotta truncate">${esc(resolved.variantLabel)}</div>` : ''}
+              <div class="text-[11px] text-espresso/55">${formatPrice(resolved.price)} × ${item.qty}</div>
+              <div class="text-xs font-bold text-espresso mt-0.5">${formatPrice(resolved.price * item.qty)}</div>
             </div>
             <div class="flex items-center gap-1 bg-cream border border-espresso/10 rounded-full p-1 shadow-sm">
               <button data-dec class="tap-scale w-6 h-6 rounded-full hover:bg-blush-soft flex items-center justify-center text-espresso font-bold text-sm">−</button>
@@ -932,8 +1103,8 @@
               <button data-inc class="tap-scale w-6 h-6 rounded-full hover:bg-blush-soft flex items-center justify-center text-espresso font-bold text-sm">+</button>
             </div>
           `;
-          row.querySelector('[data-dec]').addEventListener('click', () => updateCartQty(p.id, -1));
-          row.querySelector('[data-inc]').addEventListener('click', () => updateCartQty(p.id, 1));
+          row.querySelector('[data-dec]').addEventListener('click', () => updateCartQty(item.id, -1, item.variantId));
+          row.querySelector('[data-inc]').addEventListener('click', () => updateCartQty(item.id, 1, item.variantId));
           list.appendChild(row);
         });
       }
@@ -991,14 +1162,17 @@
       document.getElementById('detail-qty-val').textContent = detailQty;
     });
     document.getElementById('btn-detail-add').addEventListener('click', () => {
-      if (selectedProductId) addToCart(selectedProductId, detailQty);
+      if (selectedProductId) addToCart(selectedProductId, detailQty, selectedVariantId);
     });
     document.getElementById('btn-detail-wa').addEventListener('click', () => {
       const p = products.find(x => x.id === selectedProductId);
       if (!p) return;
+      const v = selectedVariantId ? getProductVariant(p, selectedVariantId) : null;
+      const unitPrice = v && typeof v.price === 'number' ? v.price : p.price;
+      const displayName = v ? `${p.name} (${v.name})` : p.name;
       const qty = Math.max(detailQty, p.min || 1);
-      const sub = formatPrice(p.price * qty);
-      const url = buildWhatsAppUrl(`Hi ${store.name}! I'd like to order *${p.name}* x${qty} (${formatPrice(p.price)} / ${p.unit || 'unit'}, total ${sub}). Is it available?`);
+      const sub = formatPrice(unitPrice * qty);
+      const url = buildWhatsAppUrl(`Hi ${store.name}! I'd like to order *${displayName}* x${qty} (${formatPrice(unitPrice)} / ${p.unit || 'unit'}, total ${sub}). Is it available?`);
       window.open(url, '_blank');
     });
 
