@@ -388,8 +388,8 @@
     // 2. GOOGLE SHEET CSV (optional)
     //    File > Share > Publish to web > pilih tab > CSV
     // ============================================================
-    const SHEET_PRODUCTS_URL = '';
-    const SHEET_STORE_URL    = '';
+    const SHEET_PRODUCTS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSV3f4-eSDjYTeBoUVy-fQHHs8OYJ6Rp0TEM7BQdi5XXVij8GDaSjuPGNibNsff5g/pub?gid=910746140&single=true&output=csv';
+    const SHEET_STORE_URL    = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSV3f4-eSDjYTeBoUVy-fQHHs8OYJ6Rp0TEM7BQdi5XXVij8GDaSjuPGNibNsff5g/pub?gid=473059153&single=true&output=csv';
 
     // ============================================================
     // 3. GAMBAR PRODUK — tampal URL atau base64 di sini
@@ -587,7 +587,7 @@
     // App State
     const cached = loadJSON(STORAGE_CACHE, null);
     let store = (cached && cached.store) || DEFAULT_STORE;
-    let products = SHEET_PRODUCTS_URL ? ((cached && cached.products) || []) : SAMPLE_PRODUCTS;
+    let products = (cached && cached.products && cached.products.length) ? cached.products : SAMPLE_PRODUCTS;
     let cart = loadJSON(STORAGE_CART, []).filter(c => products.some(p => p.id === c.id && !p.soldOut));
     let activeCategory = 'all';
     let selectedProductId = null;
