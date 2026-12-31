@@ -11,7 +11,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -21,28 +21,34 @@
       theme: {
         extend: {
           colors: {
-            backdrop: '#F8EDD9',
-            blush: '#E8B9A6',
-            peach: '#F2C6BE',
-            espresso: {
-              DEFAULT: '#3B1C12',
-              mid: '#7A3A26',
-              deep: '#5A2A1B',
+            backdrop: '#F5E7DA',
+            blush: {
+              DEFAULT: '#EAB8B0',
+              soft: '#F7DFDA',
+              mist: '#FDF4F1',
             },
-            mahogany: '#8F452E',
-            cream: '#F8EDD9',
-            terracotta: '#B05A3C',
+            peach: '#F4CFC6',
+            espresso: {
+              DEFAULT: '#2E150E',
+              mid: '#6B3120',
+              deep: '#471F14',
+            },
+            mahogany: '#87402A',
+            cream: '#FBF3EA',
+            terracotta: '#A95439',
             mustard: '#E0A93F',
-            sand: '#EFDCCB',
+            sand: '#EFE0D0',
           },
           fontFamily: {
             script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
-            'phone': '0 30px 70px -15px rgba(59, 28, 18, 0.3)',
-            'card-dark': '0 14px 28px -8px rgba(59, 28, 18, 0.45)',
-            'soft-btn': '0 6px 16px rgba(59, 28, 18, 0.2)',
+            'phone': '0 32px 80px -18px rgba(46, 21, 14, 0.28), 0 0 0 1px rgba(46, 21, 14, 0.08)',
+            'card-dark': '0 14px 28px -10px rgba(46, 21, 14, 0.42)',
+            'soft-btn': '0 8px 20px -4px rgba(46, 21, 14, 0.28)',
+            'float-bar': '0 14px 32px -6px rgba(46, 21, 14, 0.42)',
           }
         }
       }
@@ -53,18 +59,24 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .tap-scale { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease; }
-    .tap-scale:active { transform: scale(0.95); }
+    .tap-scale { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, box-shadow 0.18s ease; }
+    .tap-scale:active { transform: scale(0.96); }
 
-    /* Terracotta card gradients matching the new theme */
+    /* Refined espresso & blush-terracotta gradients */
     .card-espresso {
-      background: linear-gradient(165deg, #7A3A26 0%, #8F452E 55%, #6B2F1E 100%);
+      background: linear-gradient(160deg, #5C281A 0%, #3E1A11 58%, #2E130C 100%);
     }
     .card-mahogany {
-      background: linear-gradient(165deg, #B05A3C 0%, #9A4E34 55%, #8F452E 100%);
+      background: linear-gradient(160deg, #9C4C34 0%, #7B3824 58%, #5A2618 100%);
     }
     .detail-bg {
-      background: #F8EDD9;
+      background: radial-gradient(circle at 50% 18%, #FDF6F2 0%, #FBF3EA 55%, #F5E6DC 100%);
+    }
+    .desktop-ambient {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(234, 184, 176, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(169, 84, 57, 0.18), transparent 45%),
+        #F5E7DA;
     }
 
     @keyframes fadeInUp {
@@ -75,6 +87,14 @@
       animation: fadeInUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-enter {
+      animation: cardEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     @keyframes toastIn {
       from { opacity: 0; transform: translate(-50%, 16px); }
       to { opacity: 1; transform: translate(-50%, 0); }
@@ -83,18 +103,26 @@
       animation: toastIn 0.22s ease-out forwards;
     }
 
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop {
+      animation: heartPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     body {
-      background-color: #F8EDD9;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     .hero-image-shadow {
-      filter: drop-shadow(0 22px 24px rgba(59, 28, 18, 0.5));
+      filter: drop-shadow(0 22px 26px rgba(46, 21, 14, 0.32));
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center bg-backdrop text-espresso md:py-8 md:px-4">
+<body class="min-h-screen flex items-center justify-center desktop-ambient text-espresso md:py-8 md:px-4">
 
   <div id="app-shell" class="relative w-full md:w-[412px] h-[100dvh] md:h-[852px] bg-cream md:rounded-[44px] md:shadow-phone overflow-hidden flex flex-col">
 
@@ -102,123 +130,168 @@
     <!-- 1. HOME / CATALOG VIEW                                       -->
     <!-- ============================================================ -->
     <div id="view-home" class="flex-1 flex flex-col overflow-hidden">
-      <!-- Header with Logo + Cart -->
-      <header class="px-5 pt-5 pb-2 flex items-center justify-between gap-3 shrink-0">
+      <!-- Sticky Frosted Header -->
+      <header class="px-5 pt-4 pb-3 flex items-center justify-between gap-2.5 shrink-0 bg-cream/90 backdrop-blur-md border-b border-espresso/5 z-10">
         <!-- Business Logo -->
         <div id="logo-wrap" class="flex items-center min-w-0">
-          <img id="logo-img" src="" alt="Sesudu. Dessert" class="hidden h-14 w-auto max-w-full object-contain" />
+          <img id="logo-img" src="" alt="Sesudu. Dessert" class="hidden h-12 w-auto max-w-full object-contain" />
           <div id="logo-fallback" class="flex flex-col leading-none">
             <span class="font-script text-[30px] text-terracotta">Sesudu.</span>
-            <span class="text-[10px] font-bold tracking-[0.28em] uppercase text-terracotta -mt-1 ml-0.5">Dessert</span>
+            <span class="text-[10px] font-bold tracking-[0.28em] uppercase text-espresso/80 -mt-1 ml-0.5">Dessert</span>
           </div>
         </div>
 
-        <!-- Cart Button -->
-        <button id="btn-open-cart-home" aria-label="Open order bag" class="tap-scale relative w-12 h-12 rounded-full bg-terracotta hover:bg-mahogany flex items-center justify-center text-cream transition shrink-0">
-          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-          <span id="cart-badge-home" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-espresso text-cream text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
-        </button>
+        <!-- Quick Actions: Contact + Cart -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-quick-contact" class="tap-scale h-10 px-3.5 rounded-full bg-blush-soft hover:bg-peach text-espresso text-[11.5px] font-semibold flex items-center gap-1.5 border border-terracotta/15 transition">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5 text-terracotta"></i>
+            <span>Contact</span>
+          </button>
+
+          <button id="btn-open-cart-home" aria-label="Open order bag" class="tap-scale relative w-10 h-10 rounded-full bg-espresso hover:bg-espresso-deep flex items-center justify-center text-cream transition shadow-sm">
+            <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
+            <span id="cart-badge-home" class="absolute -top-1 -right-1 min-w-[19px] h-[19px] px-1 rounded-full bg-terracotta text-cream text-[10px] font-bold flex items-center justify-center ring-2 ring-cream">0</span>
+          </button>
+        </div>
       </header>
 
       <!-- Scrollable Catalog Body -->
-      <main class="flex-1 overflow-y-auto no-scrollbar pb-10">
-        <!-- Store Tagline -->
-        <section class="px-6 pt-1 pb-4">
-          <p id="store-tagline-display" class="text-[13px] leading-relaxed text-espresso/80 max-w-[300px] font-medium">
-            Handcrafted favorites made with care. Tap any item to view details or order directly via WhatsApp.
-          </p>
+      <main id="home-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-28">
+        <!-- Hero Intro Card -->
+        <section class="px-5 pt-4 pb-3">
+          <div class="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-blush-mist via-blush-soft/75 to-peach/65 border border-terracotta/12 px-5 py-4">
+            <div class="pointer-events-none absolute -top-8 -right-8 w-28 h-28 rounded-full bg-blush/35 blur-2xl"></div>
+            <div class="relative">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream/85 border border-terracotta/15 text-[10px] font-bold uppercase tracking-[0.16em] text-terracotta mb-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                <span>Freshly Handcrafted</span>
+              </div>
+              <p id="store-tagline-display" class="text-[12.5px] leading-relaxed text-espresso/80 font-medium">
+                Handcrafted favorites made with care. Tap any item to view details or order directly via WhatsApp.
+              </p>
+            </div>
+          </div>
         </section>
 
         <!-- Category Filters -->
-        <section class="mb-5">
-          <div id="category-list" class="flex items-center gap-4 px-6 overflow-x-auto no-scrollbar py-1"></div>
+        <section class="mt-1 mb-4">
+          <div id="category-list" class="flex items-center gap-2 px-5 overflow-x-auto no-scrollbar py-1"></div>
         </section>
 
-        <!-- Contact Seller Button -->
-        <section class="px-6 mb-5">
-          <button id="btn-quick-contact" class="tap-scale w-full py-2.5 px-3.5 rounded-2xl bg-terracotta hover:bg-mahogany text-cream text-[12px] font-bold flex items-center justify-center gap-2 transition shadow-sm">
-            <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
-            <span>Contact Seller</span>
-          </button>
+        <!-- Section Heading -->
+        <section class="px-5 mb-3 flex items-baseline justify-between">
+          <h2 class="font-serif text-[18px] font-semibold text-espresso tracking-tight">Our Menu</h2>
+          <span id="catalog-count" class="text-[11px] font-semibold text-espresso/55"></span>
         </section>
 
         <!-- Product Grid -->
         <section class="px-5">
-          <div id="product-grid" class="grid grid-cols-2 gap-4"></div>
-          <div id="empty-state" class="hidden text-center py-12 px-4">
+          <div id="product-grid" class="grid grid-cols-2 gap-3.5"></div>
+          <div id="empty-state" class="hidden text-center py-12 px-4 rounded-[24px] bg-blush-mist border border-terracotta/10">
             <p class="font-script text-3xl text-terracotta mb-1">Nothing here yet</p>
-            <p class="text-xs text-espresso/70">Try another category.</p>
+            <p class="text-xs text-espresso/65">Try selecting another category above.</p>
           </div>
         </section>
 
         <!-- Footer Contact Bar -->
-        <footer class="mt-8 px-6 text-center">
-          <p class="text-[11px] font-semibold text-espresso/70 tracking-wide uppercase">Order Directly With Us</p>
-          <div class="mt-3 flex items-center justify-center gap-3">
-            <a id="footer-phone-link" href="tel:+60102789688" class="tap-scale w-10 h-10 rounded-full bg-peach text-terracotta flex items-center justify-center shadow-sm" title="Call us">
-              <i data-lucide="phone" class="w-4 h-4"></i>
-            </a>
-            <a id="footer-wa-link" href="#" target="_blank" rel="noopener" class="tap-scale w-10 h-10 rounded-full bg-espresso text-cream flex items-center justify-center shadow-sm" title="WhatsApp">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-            </a>
-            <a id="footer-ig-link" href="#" target="_blank" rel="noopener" class="tap-scale w-10 h-10 rounded-full bg-peach text-terracotta flex items-center justify-center shadow-sm" title="Instagram">
-              <i data-lucide="instagram" class="w-4 h-4"></i>
-            </a>
-            <a id="footer-fb-link" href="#" target="_blank" rel="noopener" class="tap-scale w-10 h-10 rounded-full bg-peach text-terracotta flex items-center justify-center shadow-sm" title="Facebook">
-              <i data-lucide="facebook" class="w-4 h-4"></i>
-            </a>
+        <footer class="mt-9 px-5 text-center">
+          <div class="rounded-[24px] bg-blush-mist/80 border border-espresso/8 py-5 px-4">
+            <p class="text-[10.5px] font-bold text-espresso/65 tracking-[0.18em] uppercase">Order Directly With Us</p>
+            <div class="mt-3.5 flex items-center justify-center gap-2.5">
+              <a id="footer-phone-link" href="tel:+60102789688" class="tap-scale w-10 h-10 rounded-full bg-cream border border-espresso/10 text-espresso hover:bg-peach flex items-center justify-center shadow-sm" title="Call us">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </a>
+              <a id="footer-wa-link" href="#" target="_blank" rel="noopener" class="tap-scale w-10 h-10 rounded-full bg-espresso text-cream hover:bg-espresso-deep flex items-center justify-center shadow-sm" title="WhatsApp">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </a>
+              <a id="footer-ig-link" href="#" target="_blank" rel="noopener" class="tap-scale w-10 h-10 rounded-full bg-cream border border-espresso/10 text-espresso hover:bg-peach flex items-center justify-center shadow-sm" title="Instagram">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+              <a id="footer-fb-link" href="#" target="_blank" rel="noopener" class="tap-scale w-10 h-10 rounded-full bg-cream border border-espresso/10 text-espresso hover:bg-peach flex items-center justify-center shadow-sm" title="Facebook">
+                <i data-lucide="facebook" class="w-4 h-4"></i>
+              </a>
+            </div>
+            <p class="mt-3 text-[10.5px] text-espresso/45 font-medium">Sesudu Dessert · Made with love</p>
           </div>
         </footer>
       </main>
+
+      <!-- Floating Sticky Cart Bar (visible when bag has items) -->
+      <div id="sticky-cart-bar" class="hidden absolute bottom-4 left-4 right-4 z-[15] animate-fade-up">
+        <button id="btn-sticky-open-cart" class="tap-scale w-full py-3 px-4 rounded-2xl bg-espresso text-cream shadow-float-bar border border-blush/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="sticky-cart-count" class="min-w-[28px] h-7 px-2 rounded-xl bg-terracotta text-cream text-xs font-bold flex items-center justify-center">0</span>
+            <div class="text-left min-w-0">
+              <div class="text-[10px] uppercase tracking-[0.14em] text-blush/90 font-semibold leading-none">Order Bag</div>
+              <div id="sticky-cart-total" class="text-[14px] font-bold text-cream leading-tight mt-0.5">RM 0.00</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-blush-soft shrink-0">
+            <span>View Bag</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+      </div>
     </div>
 
     <!-- ============================================================ -->
     <!-- 2. PRODUCT DETAIL VIEW                                       -->
     <!-- ============================================================ -->
-    <div id="view-detail" class="hidden absolute inset-0 z-20 detail-bg text-espresso flex flex-col overflow-hidden">
-      <header class="px-6 pt-7 pb-2 flex items-center justify-between shrink-0">
-        <button id="btn-back-home" aria-label="Back to catalog" class="tap-scale w-11 h-11 rounded-full hover:bg-espresso/10 flex items-center justify-center text-espresso transition">
-          <i data-lucide="arrow-left" class="w-6 h-6"></i>
+    <div id="view-detail" class="hidden absolute inset-0 z-20 detail-bg text-espresso flex flex-col overflow-hidden animate-fade-up">
+      <header class="px-5 pt-5 pb-2 flex items-center justify-between shrink-0">
+        <button id="btn-back-home" aria-label="Back to catalog" class="tap-scale w-10 h-10 rounded-full bg-cream/90 border border-espresso/10 hover:bg-blush-soft flex items-center justify-center text-espresso transition shadow-sm">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
         </button>
-        <button id="btn-open-cart-detail" aria-label="Open order bag" class="tap-scale relative w-12 h-12 rounded-full bg-terracotta hover:bg-mahogany flex items-center justify-center text-cream transition">
-          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-          <span id="cart-badge-detail" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-espresso text-cream text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
+        <span id="detail-category-badge" class="px-3 py-1 rounded-full bg-blush-soft/90 border border-terracotta/15 text-[10.5px] font-bold uppercase tracking-[0.15em] text-terracotta">Menu</span>
+        <button id="btn-open-cart-detail" aria-label="Open order bag" class="tap-scale relative w-10 h-10 rounded-full bg-espresso hover:bg-espresso-deep flex items-center justify-center text-cream transition shadow-sm">
+          <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
+          <span id="cart-badge-detail" class="absolute -top-1 -right-1 min-w-[19px] h-[19px] px-1 rounded-full bg-terracotta text-cream text-[10px] font-bold flex items-center justify-center ring-2 ring-cream">0</span>
         </button>
       </header>
 
-      <div class="flex-1 overflow-y-auto no-scrollbar px-6 pb-28">
-        <div class="relative flex items-center justify-center my-3 min-h-[250px]">
-          <div class="w-60 h-60 rounded-full overflow-hidden bg-espresso-mid/40 border border-cream/20 flex items-center justify-center hero-image-shadow">
+      <div class="flex-1 overflow-y-auto no-scrollbar px-6 pb-32">
+        <div class="relative flex items-center justify-center my-4 min-h-[248px]">
+          <div class="pointer-events-none absolute w-64 h-64 rounded-full bg-blush/35 blur-2xl"></div>
+          <div class="relative w-60 h-60 rounded-full overflow-hidden bg-espresso-mid/20 ring-4 ring-cream/90 flex items-center justify-center hero-image-shadow">
             <img id="detail-image" src="" alt="Product" class="w-full h-full object-cover" />
           </div>
-          <div class="absolute bottom-2 right-8 w-12 h-12 rounded-full border border-cream/50 bg-terracotta/90 backdrop-blur-sm flex items-center justify-center text-cream shadow-lg">
-            <i data-lucide="heart" class="w-4 h-4 fill-cream text-cream"></i>
-          </div>
+          <button id="btn-detail-heart" aria-label="Like product" class="tap-scale absolute bottom-2 right-7 w-11 h-11 rounded-full border-2 border-cream bg-blush-soft text-terracotta flex items-center justify-center shadow-md transition">
+            <i data-lucide="heart" class="w-4 h-4"></i>
+          </button>
         </div>
 
-        <h2 id="detail-title" class="font-script text-[48px] leading-[1.08] text-terracotta text-center mt-2">Product Name</h2>
+        <h2 id="detail-title" class="font-serif text-[30px] font-semibold leading-tight text-espresso text-center mt-2">Product Name</h2>
 
-        <div class="mt-4">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-terracotta mb-1.5">Details &amp; Specs</p>
-          <p id="detail-desc" class="text-[13.5px] leading-relaxed text-espresso/85 font-normal"></p>
+        <div id="detail-pills" class="mt-5 grid grid-cols-4 gap-2.5"></div>
+
+        <div class="mt-5 rounded-[22px] bg-cream/85 border border-espresso/8 p-4">
+          <p class="text-[10.5px] font-bold uppercase tracking-[0.15em] text-terracotta mb-1.5">Details &amp; Specs</p>
+          <p id="detail-desc" class="text-[13.5px] leading-relaxed text-espresso/80 font-normal"></p>
         </div>
-
-        <div id="detail-pills" class="mt-7 grid grid-cols-4 gap-3"></div>
       </div>
 
       <!-- Fixed Bottom Purchase Bar -->
-      <div class="absolute bottom-0 left-0 right-0 px-6 pb-7 pt-4 bg-gradient-to-t from-[#F8EDD9] via-[#F8EDD9]/95 to-transparent flex items-center justify-between gap-4">
-        <div>
-          <span id="detail-price" class="text-[28px] font-bold tracking-tight text-terracotta">RM 0.00</span>
-          <span id="detail-unit" class="text-[12px] text-espresso/70 font-medium ml-1">/ unit</span>
+      <div class="absolute bottom-0 left-0 right-0 px-5 pb-6 pt-3.5 bg-cream/95 backdrop-blur-md border-t border-espresso/8 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span id="detail-price" class="text-[24px] font-bold tracking-tight text-espresso">RM 0.00</span>
+            <span id="detail-unit" class="text-[11.5px] text-espresso/60 font-medium ml-1">/ unit</span>
+          </div>
+          <!-- Quantity Stepper -->
+          <div id="detail-qty-wrap" class="flex items-center gap-1.5 bg-blush-soft/75 border border-terracotta/15 rounded-full p-1">
+            <button id="detail-qty-dec" aria-label="Decrease quantity" class="tap-scale w-8 h-8 rounded-full bg-cream hover:bg-peach flex items-center justify-center text-espresso font-bold text-sm shadow-sm">−</button>
+            <span id="detail-qty-val" class="min-w-[28px] text-center text-xs font-bold text-espresso">1</span>
+            <button id="detail-qty-inc" aria-label="Increase quantity" class="tap-scale w-8 h-8 rounded-full bg-cream hover:bg-peach flex items-center justify-center text-espresso font-bold text-sm shadow-sm">+</button>
+          </div>
         </div>
-        <div class="flex items-center gap-2.5">
-          <button id="btn-detail-wa" class="tap-scale px-4 py-3.5 rounded-full bg-peach border border-terracotta/30 hover:bg-peach/80 text-terracotta text-[12px] font-semibold flex items-center gap-2 transition">
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span>Order</span>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-detail-wa" class="tap-scale py-3 px-4 rounded-2xl bg-blush-soft border border-terracotta/25 hover:bg-peach text-espresso text-[13px] font-semibold flex items-center justify-center gap-2 transition">
+            <i data-lucide="message-circle" class="w-4 h-4 text-terracotta"></i>
+            <span>WhatsApp</span>
           </button>
-          <button id="btn-detail-add" aria-label="Add to order bag" class="tap-scale w-14 h-14 rounded-full bg-terracotta text-cream flex items-center justify-center shadow-lg hover:bg-mahogany transition">
-            <i data-lucide="plus" class="w-6 h-6 stroke-[2.5]"></i>
+          <button id="btn-detail-add" aria-label="Add to order bag" class="tap-scale py-3 px-4 rounded-2xl bg-espresso text-cream text-[13px] font-semibold flex items-center justify-center gap-2 shadow-soft-btn hover:bg-espresso-deep transition">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Add to Bag</span>
           </button>
         </div>
       </div>
@@ -228,54 +301,54 @@
     <!-- 3. ORDER BAG DRAWER                                          -->
     <!-- ============================================================ -->
     <div id="drawer-cart" class="hidden absolute inset-0 z-30 flex flex-col justify-end">
-      <div id="cart-backdrop" class="absolute inset-0 bg-espresso-deep/70 backdrop-blur-[2px]"></div>
-      <div class="relative bg-cream text-espresso rounded-t-[34px] max-h-[86%] flex flex-col shadow-2xl animate-fade-up overflow-hidden">
+      <div id="cart-backdrop" class="absolute inset-0 bg-espresso/60 backdrop-blur-[3px]"></div>
+      <div class="relative bg-cream text-espresso rounded-t-[32px] max-h-[86%] flex flex-col shadow-2xl animate-fade-up overflow-hidden border-t border-blush/40">
         <div class="pt-3 pb-1 flex justify-center">
-          <span class="w-12 h-1.5 rounded-full bg-terracotta/50"></span>
+          <span class="w-11 h-1.5 rounded-full bg-espresso/20"></span>
         </div>
 
-        <div class="px-6 py-3 flex items-center justify-between border-b border-terracotta/20">
+        <div class="px-6 py-3 flex items-center justify-between border-b border-espresso/8">
           <div>
-            <h3 class="font-script text-[36px] leading-none text-terracotta">Your Order Bag</h3>
-            <p class="text-[11px] text-espresso/65 mt-0.5">Send your list via WhatsApp or call to purchase</p>
+            <h3 class="font-serif text-[22px] font-semibold leading-tight text-espresso">Your Order Bag</h3>
+            <p class="text-[11px] text-espresso/60 mt-0.5">Send your list via WhatsApp or call to order</p>
           </div>
-          <button id="btn-close-cart" class="tap-scale w-9 h-9 rounded-full bg-peach/70 flex items-center justify-center text-espresso">
+          <button id="btn-close-cart" class="tap-scale w-9 h-9 rounded-full bg-blush-soft/80 hover:bg-peach flex items-center justify-center text-espresso">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
         <div class="flex-1 overflow-y-auto no-scrollbar px-6 py-4 space-y-5">
-          <div id="cart-items-list" class="space-y-3"></div>
+          <div id="cart-items-list" class="space-y-2.5"></div>
 
-          <div class="pt-3 border-t border-terracotta/20 flex items-center justify-between">
-            <span class="text-sm font-semibold text-espresso/80">Estimated Total</span>
-            <span id="cart-total-display" class="text-xl font-bold text-terracotta">RM 0.00</span>
+          <div class="p-3.5 rounded-2xl bg-blush-mist border border-terracotta/15 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-[0.12em] text-espresso/70">Estimated Total</span>
+            <span id="cart-total-display" class="text-xl font-bold text-espresso">RM 0.00</span>
           </div>
 
           <div class="pt-1 space-y-2.5">
-            <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-espresso/60">Finalize Purchase With Seller</p>
+            <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-espresso/55">Finalize Purchase With Seller</p>
 
-            <a id="cart-wa-btn" href="#" target="_blank" rel="noopener" class="tap-scale w-full py-3.5 px-4 rounded-2xl card-espresso text-cream font-semibold text-sm flex items-center justify-center gap-2.5 shadow-soft-btn">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <a id="cart-wa-btn" href="#" target="_blank" rel="noopener" class="tap-scale w-full py-3.5 px-4 rounded-2xl bg-espresso hover:bg-espresso-deep text-cream font-semibold text-sm flex items-center justify-center gap-2.5 shadow-soft-btn transition">
+              <i data-lucide="message-circle" class="w-4 h-4 text-blush"></i>
               <span>Order via WhatsApp</span>
             </a>
 
-            <a id="cart-phone-btn" href="tel:+60102789688" class="tap-scale w-full py-3 px-4 rounded-2xl bg-peach text-terracotta font-semibold text-sm flex items-center justify-center gap-2.5">
-              <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <a id="cart-phone-btn" href="tel:+60102789688" class="tap-scale w-full py-3 px-4 rounded-2xl bg-blush-soft hover:bg-peach text-espresso font-semibold text-sm flex items-center justify-center gap-2.5 border border-terracotta/15 transition">
+              <i data-lucide="phone-call" class="w-4 h-4 text-terracotta"></i>
               <span id="cart-phone-label">Call +60 10-278 9688</span>
             </a>
 
             <div class="grid grid-cols-3 gap-2 pt-1">
-              <a id="cart-ig-btn" href="#" target="_blank" rel="noopener" class="tap-scale py-2.5 px-2 rounded-xl bg-peach/80 hover:bg-peach text-terracotta text-[11px] font-semibold flex items-center justify-center gap-1.5">
-                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+              <a id="cart-ig-btn" href="#" target="_blank" rel="noopener" class="tap-scale py-2.5 px-2 rounded-xl bg-blush-mist border border-espresso/8 hover:bg-blush-soft text-espresso text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="instagram" class="w-3.5 h-3.5 text-terracotta"></i>
                 <span>Instagram</span>
               </a>
-              <a id="cart-tt-btn" href="#" target="_blank" rel="noopener" class="tap-scale py-2.5 px-2 rounded-xl bg-peach/80 hover:bg-peach text-terracotta text-[11px] font-semibold flex items-center justify-center gap-1.5">
-                <i data-lucide="music-2" class="w-3.5 h-3.5"></i>
+              <a id="cart-tt-btn" href="#" target="_blank" rel="noopener" class="tap-scale py-2.5 px-2 rounded-xl bg-blush-mist border border-espresso/8 hover:bg-blush-soft text-espresso text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="music-2" class="w-3.5 h-3.5 text-terracotta"></i>
                 <span>TikTok</span>
               </a>
-              <a id="cart-fb-btn" href="#" target="_blank" rel="noopener" class="tap-scale py-2.5 px-2 rounded-xl bg-peach/80 hover:bg-peach text-terracotta text-[11px] font-semibold flex items-center justify-center gap-1.5">
-                <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
+              <a id="cart-fb-btn" href="#" target="_blank" rel="noopener" class="tap-scale py-2.5 px-2 rounded-xl bg-blush-mist border border-espresso/8 hover:bg-blush-soft text-espresso text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="facebook" class="w-3.5 h-3.5 text-terracotta"></i>
                 <span>Facebook</span>
               </a>
             </div>
@@ -285,7 +358,7 @@
     </div>
 
     <!-- Toast -->
-    <div id="toast" class="hidden fixed md:absolute bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-espresso text-cream text-xs font-semibold shadow-xl whitespace-nowrap toast-anim">
+    <div id="toast" class="hidden fixed md:absolute bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-espresso text-cream text-xs font-semibold shadow-xl border border-blush/25 whitespace-nowrap toast-anim">
       Added to order bag
     </div>
   </div>
@@ -512,6 +585,8 @@
     let cart = loadJSON(STORAGE_CART, []);
     let activeCategory = 'all';
     let selectedProductId = null;
+    let detailQty = 1;
+    let likedProducts = new Set(loadJSON('sesudu_likes_v1', []));
 
     function loadJSON(key, fallback) {
       try {
@@ -659,14 +734,14 @@
       CATEGORIES.forEach(cat => {
         const isActive = cat.id === activeCategory;
         const btn = document.createElement('button');
-        btn.className = 'tap-scale flex flex-col items-center gap-1.5 shrink-0 focus:outline-none';
+        btn.className = `tap-scale shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11.5px] font-semibold tracking-wide transition-all focus:outline-none ${
+          isActive
+            ? 'bg-espresso text-cream shadow-soft-btn'
+            : 'bg-blush-soft/75 text-espresso/80 border border-terracotta/15 hover:bg-peach'
+        }`;
         btn.innerHTML = `
-          <div class="w-14 h-14 rounded-full flex items-center justify-center transition-all shadow-sm ${
-            isActive ? 'bg-terracotta text-cream shadow-md scale-105' : 'bg-peach text-terracotta hover:bg-peach/80'
-          }">
-            <i data-lucide="${cat.icon}" class="w-6 h-6"></i>
-          </div>
-          <span class="text-[10px] font-bold tracking-wider uppercase ${isActive ? 'text-terracotta' : 'text-espresso/65'}">${cat.label}</span>
+          <i data-lucide="${cat.icon}" class="w-3.5 h-3.5 ${isActive ? 'text-blush' : 'text-terracotta'}"></i>
+          <span>${cat.label}</span>
         `;
         btn.addEventListener('click', () => {
           activeCategory = cat.id;
@@ -681,9 +756,14 @@
     function renderProducts() {
       const grid = document.getElementById('product-grid');
       const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('catalog-count');
       const filtered = activeCategory === 'all'
         ? products
         : products.filter(p => p.category === activeCategory);
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+      }
 
       grid.innerHTML = '';
       if (filtered.length === 0) { empty.classList.remove('hidden'); return; }
@@ -692,21 +772,27 @@
       filtered.forEach((p, idx) => {
         const isMahogany = idx % 2 === 1;
         const card = document.createElement('article');
-        card.className = `tap-scale relative rounded-[26px] p-3.5 flex flex-col shadow-card-dark cursor-pointer overflow-hidden ${
+        card.style.animationDelay = `${Math.min(idx * 45, 220)}ms`;
+        card.className = `card-enter tap-scale group relative rounded-[24px] p-3 flex flex-col shadow-card-dark cursor-pointer overflow-hidden border border-blush/15 ${
           isMahogany ? 'card-mahogany' : 'card-espresso'
         }`;
 
+        const badgeText = p.soldOut ? 'Sold Out' : (p.min > 1 ? `Min ${p.min}` : p.unit);
+
         card.innerHTML = `
-          <div class="w-full aspect-square rounded-[20px] overflow-hidden bg-espresso-deep/30 mb-3 border border-cream/20">
-            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-cover" loading="lazy" />
+          <div class="relative w-full aspect-square rounded-[18px] overflow-hidden bg-espresso-deep/35 mb-2.5 ring-1 ring-cream/15">
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${p.soldOut ? 'opacity-55 grayscale' : ''}" loading="lazy" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider backdrop-blur-md ${
+              p.soldOut ? 'bg-espresso/85 text-blush-soft' : 'bg-cream/90 text-espresso'
+            }">${esc(badgeText)}</span>
           </div>
-          <h3 class="font-script text-[26px] leading-tight text-cream truncate mb-2 px-0.5">${esc(p.name)}</h3>
-          <div class="mt-auto flex items-end justify-between gap-2">
+          <h3 class="font-serif text-[16px] font-semibold leading-snug text-cream line-clamp-2 min-h-[40px] px-0.5">${esc(p.name)}</h3>
+          <div class="mt-2.5 pt-2 border-t border-cream/10 flex items-center justify-between gap-2">
             <div>
-              <div class="text-[15px] font-bold text-cream leading-none">${formatPrice(p.price)}</div>
-              <div class="text-[10px] font-semibold text-cream/80 tracking-wider uppercase mt-1">${p.soldOut ? 'Sold out' : esc(p.unit) + (p.min > 1 ? ' · Min ' + p.min : '')}</div>
+              <div class="text-[14.5px] font-bold text-cream leading-none">${formatPrice(p.price)}</div>
+              <div class="text-[9.5px] font-medium text-blush-soft/80 tracking-wider uppercase mt-1">${esc(p.unit)}</div>
             </div>
-            <button data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to bag" ${p.soldOut ? 'disabled' : ''} class="disabled:opacity-30 tap-scale w-9 h-9 rounded-full bg-cream text-terracotta flex items-center justify-center shadow-md hover:bg-peach shrink-0">
+            <button data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to bag" ${p.soldOut ? 'disabled' : ''} class="disabled:opacity-30 tap-scale w-9 h-9 rounded-full bg-blush-soft text-espresso flex items-center justify-center shadow-md hover:bg-cream shrink-0 transition">
               <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
             </button>
           </div>
@@ -726,43 +812,63 @@
       lucide.createIcons();
     }
 
+    function syncDetailHeart(id) {
+      const btn = document.getElementById('btn-detail-heart');
+      if (!btn) return;
+      const liked = likedProducts.has(id);
+      btn.classList.toggle('bg-terracotta', liked);
+      btn.classList.toggle('text-cream', liked);
+      btn.classList.toggle('bg-blush-soft', !liked);
+      btn.classList.toggle('text-terracotta', !liked);
+      btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${liked ? 'fill-cream text-cream' : ''}"></i>`;
+      lucide.createIcons();
+    }
+
     function openProductDetail(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
       selectedProductId = id;
+      detailQty = p.min || 1;
 
       document.getElementById('detail-image').src = p.image;
       document.getElementById('detail-title').textContent = p.name;
-      document.getElementById('detail-desc').textContent = p.description || 'Tap Order to chat with us on WhatsApp for full specifications and availability.';
+      document.getElementById('detail-desc').textContent = p.description || 'Tap WhatsApp to chat with us for full specifications and availability.';
       document.getElementById('detail-price').textContent = formatPrice(p.price);
       document.getElementById('detail-unit').textContent = `/ ${p.unit || 'unit'}${p.min > 1 ? ' · min ' + p.min : ''}`;
+      document.getElementById('detail-qty-val').textContent = detailQty;
+
+      const catObj = CATEGORIES.find(c => c.id === p.category);
+      const badgeEl = document.getElementById('detail-category-badge');
+      if (badgeEl) badgeEl.textContent = catObj ? catObj.label : 'Menu';
 
       document.getElementById('btn-detail-add').classList.toggle('hidden', p.soldOut);
       document.getElementById('btn-detail-wa').classList.toggle('hidden', p.soldOut);
+      document.getElementById('detail-qty-wrap').classList.toggle('hidden', p.soldOut);
 
       const pills = p.badges;
       document.getElementById('detail-pills').innerHTML = pills.map(b => `
-        <div class="rounded-full bg-peach/60 p-1.5 flex flex-col items-center">
-          <div class="w-full aspect-square rounded-full bg-terracotta text-cream flex items-center justify-center text-[13px] font-bold shadow-sm">
-            ${esc(b.value)}
-          </div>
-          <span class="py-2 text-[9px] font-bold uppercase tracking-wider text-espresso/80">${b.label}</span>
+        <div class="rounded-2xl bg-cream/90 border border-terracotta/12 py-2.5 px-1.5 flex flex-col items-center text-center shadow-sm">
+          <div class="text-[12.5px] font-bold text-espresso leading-tight">${esc(b.value)}</div>
+          <span class="mt-1 text-[9px] font-bold uppercase tracking-wider text-terracotta/80">${b.label}</span>
         </div>
       `).join('');
 
+      syncDetailHeart(id);
       document.getElementById('view-detail').classList.remove('hidden');
       lucide.createIcons();
     }
 
-    function addToCart(id) {
-      if (!products.some(p => p.id === id && !p.soldOut)) return;
-      const min = products.find(p => p.id === id).min || 1;
+    function addToCart(id, qtyToAdd) {
+      const prod = products.find(p => p.id === id && !p.soldOut);
+      if (!prod) return;
+      const min = prod.min || 1;
+      const addQty = Math.max(1, qtyToAdd || min);
       const existing = cart.find(x => x.id === id);
-      if (existing) existing.qty = Math.max(existing.qty + 1, min);
-      else cart.push({ id, qty: min });
+      if (existing) existing.qty = Math.max(existing.qty + (qtyToAdd || 1), min);
+      else cart.push({ id, qty: Math.max(addQty, min) });
       saveState();
       syncCartBadges();
-      showToast('Added to order bag');
+      showToast(`Added ${prod.name} to bag`);
     }
 
     function updateCartQty(id, delta) {
@@ -777,9 +883,21 @@
 
     function syncCartBadges() {
       const count = cart.reduce((sum, x) => sum + x.qty, 0);
+      const total = cart.reduce((sum, x) => {
+        const p = products.find(prod => prod.id === x.id);
+        return sum + (p ? p.price * x.qty : 0);
+      }, 0);
+
       document.getElementById('cart-badge-home').textContent = count;
       document.getElementById('cart-badge-detail').textContent = count;
       document.getElementById('cart-wa-btn').href = buildWhatsAppUrl(buildCartWhatsAppMessage());
+
+      const stickyBar = document.getElementById('sticky-cart-bar');
+      if (stickyBar) {
+        stickyBar.classList.toggle('hidden', count === 0);
+        document.getElementById('sticky-cart-count').textContent = count;
+        document.getElementById('sticky-cart-total').textContent = formatPrice(total);
+      }
     }
 
     function renderCartDrawer() {
@@ -788,9 +906,9 @@
 
       if (cart.length === 0) {
         list.innerHTML = `
-          <div class="text-center py-6 bg-peach/40 rounded-2xl">
-            <p class="font-script text-2xl text-terracotta">Your bag is empty</p>
-            <p class="text-[11px] text-espresso/65 mt-1">Tap "+" on any product or contact the seller directly below.</p>
+          <div class="text-center py-7 px-4 bg-blush-mist border border-terracotta/10 rounded-2xl">
+            <p class="font-script text-3xl text-terracotta">Your bag is empty</p>
+            <p class="text-[11.5px] text-espresso/60 mt-1">Tap "+" on any dessert or contact us directly below.</p>
           </div>
         `;
       } else {
@@ -800,17 +918,18 @@
           if (!p) return;
           total += p.price * item.qty;
           const row = document.createElement('div');
-          row.className = 'flex items-center gap-3 p-2.5 rounded-2xl bg-peach/40 border border-terracotta/20';
+          row.className = 'flex items-center gap-3 p-2.5 rounded-2xl bg-blush-mist border border-espresso/8';
           row.innerHTML = `
-            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-terracotta" />
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-espresso-mid/20 ring-1 ring-espresso/10" />
             <div class="flex-1 min-w-0">
-              <div class="font-script text-[22px] leading-none text-terracotta truncate">${esc(p.name)}</div>
-              <div class="text-xs font-bold text-mahogany mt-1">${formatPrice(p.price * item.qty)}</div>
+              <div class="font-serif text-[14.5px] font-semibold leading-snug text-espresso truncate">${esc(p.name)}</div>
+              <div class="text-[11px] text-espresso/55">${formatPrice(p.price)} × ${item.qty}</div>
+              <div class="text-xs font-bold text-terracotta mt-0.5">${formatPrice(p.price * item.qty)}</div>
             </div>
-            <div class="flex items-center gap-1.5 bg-cream rounded-full p-1 shadow-sm">
-              <button data-dec class="w-6 h-6 rounded-full hover:bg-peach flex items-center justify-center text-espresso font-bold text-sm">−</button>
-              <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
-              <button data-inc class="w-6 h-6 rounded-full hover:bg-peach flex items-center justify-center text-espresso font-bold text-sm">+</button>
+            <div class="flex items-center gap-1 bg-cream border border-espresso/10 rounded-full p-1 shadow-sm">
+              <button data-dec class="tap-scale w-6 h-6 rounded-full hover:bg-blush-soft flex items-center justify-center text-espresso font-bold text-sm">−</button>
+              <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+              <button data-inc class="tap-scale w-6 h-6 rounded-full hover:bg-blush-soft flex items-center justify-center text-espresso font-bold text-sm">+</button>
             </div>
           `;
           row.querySelector('[data-dec]').addEventListener('click', () => updateCartQty(p.id, -1));
@@ -825,6 +944,10 @@
 
     // Event Listeners
     document.getElementById('btn-open-cart-home').addEventListener('click', () => {
+      renderCartDrawer();
+      document.getElementById('drawer-cart').classList.remove('hidden');
+    });
+    document.getElementById('btn-sticky-open-cart').addEventListener('click', () => {
       renderCartDrawer();
       document.getElementById('drawer-cart').classList.remove('hidden');
     });
@@ -846,13 +969,36 @@
     document.getElementById('btn-back-home').addEventListener('click', () => {
       document.getElementById('view-detail').classList.add('hidden');
     });
+    document.getElementById('btn-detail-heart').addEventListener('click', () => {
+      if (!selectedProductId) return;
+      if (likedProducts.has(selectedProductId)) likedProducts.delete(selectedProductId);
+      else likedProducts.add(selectedProductId);
+      storeJSON('sesudu_likes_v1', Array.from(likedProducts));
+      syncDetailHeart(selectedProductId);
+      const btn = document.getElementById('btn-detail-heart');
+      btn.classList.remove('heart-pop');
+      void btn.offsetWidth;
+      btn.classList.add('heart-pop');
+    });
+    document.getElementById('detail-qty-dec').addEventListener('click', () => {
+      const p = products.find(x => x.id === selectedProductId);
+      const min = (p && p.min) || 1;
+      detailQty = Math.max(min, detailQty - 1);
+      document.getElementById('detail-qty-val').textContent = detailQty;
+    });
+    document.getElementById('detail-qty-inc').addEventListener('click', () => {
+      detailQty += 1;
+      document.getElementById('detail-qty-val').textContent = detailQty;
+    });
     document.getElementById('btn-detail-add').addEventListener('click', () => {
-      if (selectedProductId) addToCart(selectedProductId);
+      if (selectedProductId) addToCart(selectedProductId, detailQty);
     });
     document.getElementById('btn-detail-wa').addEventListener('click', () => {
       const p = products.find(x => x.id === selectedProductId);
       if (!p) return;
-      const url = buildWhatsAppUrl(`Hi ${store.name}! I'd like to order *${p.name}* (${formatPrice(p.price)} / ${p.unit || 'unit'}${p.min > 1 ? ', ' + p.min + ' pcs = ' + formatPrice(p.price * p.min) : ''}). Is it available?`);
+      const qty = Math.max(detailQty, p.min || 1);
+      const sub = formatPrice(p.price * qty);
+      const url = buildWhatsAppUrl(`Hi ${store.name}! I'd like to order *${p.name}* x${qty} (${formatPrice(p.price)} / ${p.unit || 'unit'}, total ${sub}). Is it available?`);
       window.open(url, '_blank');
     });
 
