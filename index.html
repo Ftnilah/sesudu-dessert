@@ -804,15 +804,14 @@
           isMahogany ? 'card-mahogany' : 'card-espresso'
         }`;
 
-        const badgeText = p.soldOut ? 'Sold Out' : (p.min > 1 ? `Min ${p.min}` : p.unit);
         const hasVariants = Array.isArray(p.variants) && p.variants.length > 0;
 
         card.innerHTML = `
           <div class="relative w-full aspect-square rounded-[18px] overflow-hidden bg-espresso-deep/35 mb-2.5 ring-1 ring-cream/15">
             <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${p.soldOut ? 'opacity-55 grayscale' : ''}" loading="lazy" />
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider backdrop-blur-md ${
-              p.soldOut ? 'bg-espresso/85 text-blush-soft' : 'bg-cream/90 text-espresso'
-            }">${esc(badgeText)}</span>
+            ${p.soldOut ? `
+              <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider backdrop-blur-md bg-espresso/85 text-blush-soft">Sold Out</span>
+            ` : ''}
             ${hasVariants ? `
               <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[9.5px] font-bold tracking-wide bg-espresso/85 text-cream backdrop-blur-md border border-blush/30 inline-flex items-center gap-1">
                 <i data-lucide="layers" class="w-2.5 h-2.5 text-blush"></i>
