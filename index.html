@@ -595,11 +595,11 @@
         category: 'new',
         soldOut: false,
         image: imgOrPlaceholder('puddingStrawberry', 'Pudding Cup', '#8F452E', '#E8B9A6'),
-        description: 'Chilled handcrafted mini pudding cups available in 9 delicious varieties (RM 1.20 & RM 1.50/cup). Minimum order 48 cups.',
+        description: 'Chilled handcrafted mini pudding cups available in 11 delicious varieties (RM 1.20 & RM 1.50/cup). Minimum order 48 cups.',
         badges: [
           { value: '48 CUPS', label: 'MIN ORDER' },
           { value: 'IN', label: 'STOCK' },
-          { value: '9 FLAV', label: 'VARIETIES' }
+          { value: '11 FLAV', label: 'VARIETIES' }
         ],
         variants: [
           {
@@ -666,13 +666,31 @@
             description: 'Fragrant pandan cendol and gula melaka layered pudding in a cup. Minimum order 48 cups.'
           },
           {
-            id: 'puding-cocktails-laici-creamy-corn',
-            name: 'Puding Cocktails / Laici / Creamy Corn',
+            id: 'puding-cocktails',
+            name: 'Puding Cocktails',
             price: 1.50,
             unit: 'CUP',
             min: 48,
-            image: imgOrPlaceholder('puddingLychee', 'Cocktails / Laici', '#87402A', '#FBF3EA'),
-            description: 'Creamy milk pudding topped with your choice of Fruit Cocktails, Laici, or Creamy Corn. Minimum order 48 cups.'
+            image: makeArtPlaceholder('Puding Cocktails', '#A95439', '#E0A93F'),
+            description: 'Creamy milk pudding topped with colourful assorted fruit cocktails. Minimum order 48 cups.'
+          },
+          {
+            id: 'puding-laici',
+            name: 'Puding Laici',
+            price: 1.50,
+            unit: 'CUP',
+            min: 48,
+            image: imgOrPlaceholder('puddingLychee', 'Puding Laici', '#87402A', '#FBF3EA'),
+            description: 'Soft, creamy milk pudding topped with sweet, juicy lychee slices. Minimum order 48 cups.'
+          },
+          {
+            id: 'puding-creamy-corn',
+            name: 'Puding Creamy Corn',
+            price: 1.50,
+            unit: 'CUP',
+            min: 48,
+            image: makeArtPlaceholder('Puding Creamy Corn', '#8F452E', '#E0A93F'),
+            description: 'Rich, creamy sweet corn milk pudding in a cup. Minimum order 48 cups.'
           },
           {
             id: 'agar-agar-lumut',
