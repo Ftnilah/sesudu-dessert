@@ -396,10 +396,14 @@
     // ============================================================
     const PRODUCT_IMAGES = {
       miniChoCake: 'images/minichoc.jpeg',
-      puddingStrawberry: 'images/puddingStrawbeeryChoc.jpeg',
-      puddingMilkyChoc: 'images/pudding-milky-choc.jpeg',
+      puddingCaramel: 'images/puddingCaramel.jpeg',
       puddingJelly: 'images/pudding-jelly.jpeg',
+      puddingCalit: 'images/puddingCalit.jpeg',
+      dadihGebu: 'images/dadihGebu.jpeg',
+      puddingMilkyChoc: 'images/pudding-milky-choc.jpeg',
+      puddingStrawberry: 'images/puddingStrawbeeryChoc.jpeg',
       puddingLychee: 'images/puding-milky-choc.jpeg',
+      fruitPudCup: 'images/fruitPudCup.jpeg',
     };
 
     const STORAGE_CACHE = 'sesudu_cache_v2';
@@ -565,7 +569,7 @@
             price: 1.20,
             unit: 'CUP',
             min: 48,
-            image: makeArtPlaceholder('Caramel Pudding', '#7A3A26', '#E0A93F'),
+            image: imgOrPlaceholder('puddingCaramel', 'Caramel Pudding', '#7A3A26', '#E0A93F'),
             description: 'Silky smooth custard pudding with rich golden caramel glaze. Minimum order 48 cups.'
           },
           {
@@ -583,7 +587,7 @@
             price: 1.20,
             unit: 'CUP',
             min: 48,
-            image: makeArtPlaceholder('Puding Calit', '#87402A', '#EAB8B0'),
+            image: imgOrPlaceholder('puddingCalit', 'Puding Calit', '#87402A', '#EAB8B0'),
             description: 'Creamy signature Puding Calit in a cup. Minimum order 48 cups.'
           },
           {
@@ -592,7 +596,7 @@
             price: 1.20,
             unit: 'CUP',
             min: 48,
-            image: makeArtPlaceholder('Dadih Gebu', '#9C4C34', '#F7DFDA'),
+            image: imgOrPlaceholder('dadihGebu', 'Dadih Gebu', '#9C4C34', '#F7DFDA'),
             description: 'Soft, melt-in-your-mouth creamy Dadih Gebu in a cup. Minimum order 48 cups.'
           },
           {
@@ -651,7 +655,7 @@
         min: 1,
         category: 'featured',
         soldOut: false,
-        image: makeArtPlaceholder('Fruit Pudding', '#9C4C34', '#E0A93F'),
+        image: imgOrPlaceholder('fruitPudCup', 'Fruit Pudding', '#9C4C34', '#E0A93F'),
         description: 'Fresh assorted fruit pudding glazed with colourful seasonal fruits — available as Whole (RM 75) or 12 Cups set (RM 84).',
         badges: [
           { value: '1', label: 'MIN' },
@@ -666,7 +670,7 @@
             price: 84.00,
             unit: '12 CUPS',
             min: 1,
-            image: makeArtPlaceholder('Fruit Pudding 12 Cups', '#9C4C34', '#E0A93F'),
+            image: imgOrPlaceholder('fruitPudCup', 'Fruit Pudding 12 Cups', '#9C4C34', '#E0A93F'),
             description: 'Fresh assorted fruit pudding set — 12 generous cups, perfect for events and gifting.'
           },
           {
