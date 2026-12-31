@@ -542,21 +542,21 @@
         ]
       },
       {
-        id: 'pudding',
-        name: 'Pudding',
+        id: 'pudding cup',
+        name: 'Pudding Cup',
         price: 1.20,
-        maxPrice: 84.00,
-        unit: 'CUP / SET',
+        maxPrice: 1.50,
+        unit: 'CUP',
         min: 48,
         category: 'new',
         soldOut: false,
-        image: imgOrPlaceholder('puddingStrawberry', 'Pudding', '#8F452E', '#E8B9A6'),
-        description: 'Chilled handcrafted puddings available in 11 varieties — cups (RM 1.20 & RM 1.50, min 48 cups) and Fruit Pudding (12 Cups & Whole).',
+        image: imgOrPlaceholder('puddingStrawberry', 'Pudding Cup', '#8F452E', '#E8B9A6'),
+        description: 'Chilled handcrafted mini pudding cups available in 9 delicious varieties (RM 1.20 & RM 1.50/cup). Minimum order 48 cups.',
         badges: [
           { value: '48', label: 'MIN' },
           { value: 'IN', label: 'STOCK' },
           { value: '24H', label: 'LEAD' },
-          { value: '11 FLAV', label: 'TYPES' }
+          { value: '9 FLAV', label: 'TYPES' }
         ],
         variants: [
           {
@@ -639,10 +639,30 @@
             min: 48,
             image: makeArtPlaceholder('Agar-Agar Lumut', '#471F14', '#87402A'),
             description: 'Traditional rich pandan coconut Agar-Agar Lumut in a cup. Minimum order 48 cups.'
-          },
+          }
+        ]
+      },
+      {
+        id: 'fruit pudding',
+        name: 'Fruit Pudding',
+        price: 75.00,
+        maxPrice: 84.00,
+        unit: 'SET / WHOLE',
+        min: 1,
+        category: 'featured',
+        soldOut: false,
+        image: makeArtPlaceholder('Fruit Pudding', '#9C4C34', '#E0A93F'),
+        description: 'Fresh assorted fruit pudding glazed with colourful seasonal fruits — available as Whole (RM 75) or 12 Cups set (RM 84).',
+        badges: [
+          { value: '1', label: 'MIN' },
+          { value: 'IN', label: 'STOCK' },
+          { value: '24H', label: 'LEAD' },
+          { value: '2 OPTS', label: 'TYPES' }
+        ],
+        variants: [
           {
-            id: 'fruit-pudding-12-cups',
-            name: 'Fruit Pudding (12 Cups)',
+            id: '12-cups',
+            name: '12 Cups',
             price: 84.00,
             unit: '12 CUPS',
             min: 1,
@@ -650,8 +670,8 @@
             description: 'Fresh assorted fruit pudding set — 12 generous cups, perfect for events and gifting.'
           },
           {
-            id: 'fruit-pudding-whole',
-            name: 'Fruit Pudding (Whole)',
+            id: 'whole',
+            name: 'Whole',
             price: 75.00,
             unit: 'WHOLE',
             min: 1,
