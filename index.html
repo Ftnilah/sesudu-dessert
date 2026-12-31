@@ -249,39 +249,41 @@
         </button>
       </header>
 
-      <div class="flex-1 overflow-y-auto no-scrollbar px-6 pb-32">
-        <div class="relative flex items-center justify-center my-4 min-h-[248px]">
-          <div class="pointer-events-none absolute w-64 h-64 rounded-full bg-blush/35 blur-2xl"></div>
-          <div class="relative w-60 h-60 rounded-full overflow-hidden bg-espresso-mid/20 ring-4 ring-cream/90 flex items-center justify-center hero-image-shadow">
-            <img id="detail-image" src="" alt="Product" class="w-full h-full object-cover" />
+      <div class="flex-1 overflow-y-auto no-scrollbar px-5 pb-32">
+        <div class="relative flex items-center justify-center my-2">
+          <div class="pointer-events-none absolute w-48 h-48 rounded-full bg-blush/35 blur-2xl"></div>
+          <div class="relative w-44 h-44">
+            <div class="w-full h-full rounded-full overflow-hidden bg-espresso-mid/20 ring-4 ring-cream/90 flex items-center justify-center hero-image-shadow">
+              <img id="detail-image" src="" alt="Product" class="w-full h-full object-cover" />
+            </div>
+            <button id="btn-detail-heart" aria-label="Like product" class="tap-scale absolute bottom-1 right-1 w-9 h-9 rounded-full border-2 border-cream bg-blush-soft text-terracotta flex items-center justify-center shadow-md transition">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
           </div>
-          <button id="btn-detail-heart" aria-label="Like product" class="tap-scale absolute bottom-2 right-7 w-11 h-11 rounded-full border-2 border-cream bg-blush-soft text-terracotta flex items-center justify-center shadow-md transition">
-            <i data-lucide="heart" class="w-4 h-4"></i>
-          </button>
         </div>
 
-        <h2 id="detail-title" class="font-serif text-[30px] font-semibold leading-tight text-espresso text-center mt-2">Product Name</h2>
-        <p id="detail-variant-subtitle" class="hidden text-center text-[12px] font-semibold text-terracotta mt-1"></p>
+        <h2 id="detail-title" class="font-serif text-[25px] font-semibold leading-tight text-espresso text-center mt-1.5">Product Name</h2>
+        <p id="detail-variant-subtitle" class="hidden text-center text-[11.5px] font-semibold text-terracotta mt-0.5"></p>
 
-        <!-- Product Varieties Selector (shown for multi-variety items like Pudding) -->
-        <div id="detail-variants-section" class="hidden mt-5">
-          <div class="flex items-center justify-between mb-2.5">
-            <p class="text-[10.5px] font-bold uppercase tracking-[0.15em] text-terracotta">Choose Variety</p>
-            <span id="detail-variants-count" class="text-[11px] font-semibold text-espresso/55"></span>
+        <!-- Product Varieties Selector (compact horizontal strip for multi-variety items) -->
+        <div id="detail-variants-section" class="hidden mt-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-terracotta">Choose Variety</p>
+            <span id="detail-variants-count" class="text-[10.5px] font-semibold text-espresso/55"></span>
           </div>
-          <div id="detail-variants-grid" class="grid grid-cols-2 gap-2.5"></div>
+          <div id="detail-variants-grid" class="flex items-stretch gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5"></div>
         </div>
 
-        <div id="detail-pills" class="mt-5 grid grid-cols-4 gap-2.5"></div>
+        <div id="detail-pills" class="mt-3.5 grid grid-cols-4 gap-2"></div>
 
-        <div class="mt-5 rounded-[22px] bg-cream/85 border border-espresso/8 p-4">
-          <p class="text-[10.5px] font-bold uppercase tracking-[0.15em] text-terracotta mb-1.5">Details &amp; Specs</p>
-          <p id="detail-desc" class="text-[13.5px] leading-relaxed text-espresso/80 font-normal"></p>
+        <div class="mt-3.5 rounded-[18px] bg-cream/85 border border-espresso/8 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-terracotta mb-1">Details &amp; Specs</p>
+          <p id="detail-desc" class="text-[12.5px] leading-relaxed text-espresso/80 font-normal"></p>
         </div>
       </div>
 
       <!-- Fixed Bottom Purchase Bar -->
-      <div class="absolute bottom-0 left-0 right-0 px-5 pb-6 pt-3.5 bg-cream/95 backdrop-blur-md border-t border-espresso/8 flex flex-col gap-3">
+      <div class="absolute bottom-0 left-0 right-0 px-5 pb-4 pt-3 bg-cream/95 backdrop-blur-md border-t border-espresso/8 flex flex-col gap-2.5">
         <div class="flex items-center justify-between">
           <div>
             <span id="detail-price" class="text-[24px] font-bold tracking-tight text-espresso">RM 0.00</span>
@@ -992,7 +994,7 @@
 
       section.classList.remove('hidden');
       subEl.classList.remove('hidden');
-      countEl.textContent = `${p.variants.length} options`;
+      countEl.textContent = p.variants.length > 3 ? `${p.variants.length} options · swipe →` : `${p.variants.length} options`;
 
       const active = getProductVariant(p, selectedVariantId);
       selectedVariantId = active.id;
@@ -1030,34 +1032,36 @@
       p.variants.forEach(v => {
         const isSelected = v.id === selectedVariantId;
         const itemPrice = typeof v.price === 'number' ? v.price : p.price;
-        const itemUnit = v.unit || p.unit || 'unit';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.disabled = Boolean(v.soldOut);
-        btn.className = `tap-scale text-left rounded-[18px] p-2 transition-all border ${
+        btn.className = `tap-scale shrink-0 w-[86px] text-left rounded-[14px] p-1.5 transition-all border flex flex-col ${
           isSelected
             ? 'bg-espresso text-cream border-espresso ring-2 ring-terracotta/40 shadow-soft-btn'
             : 'bg-cream/90 text-espresso border-espresso/10 hover:border-terracotta/40'
         } ${v.soldOut ? 'opacity-50' : ''}`;
 
         btn.innerHTML = `
-          <div class="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-espresso-mid/20 mb-2">
+          <div class="relative w-full aspect-square rounded-[10px] overflow-hidden bg-espresso-mid/20 mb-1.5">
             <img src="${esc(v.image || p.image)}" alt="${esc(v.name)}" class="w-full h-full object-cover" loading="lazy" />
             ${isSelected ? `
-              <span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-cream text-espresso flex items-center justify-center shadow-md">
-                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2.8]"></i>
+              <span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-cream text-espresso flex items-center justify-center shadow-sm">
+                <i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i>
               </span>
             ` : ''}
           </div>
-          <div class="px-0.5">
-            <div class="font-serif text-[13px] font-semibold leading-snug line-clamp-2 min-h-[34px]">${esc(v.name)}</div>
-            <div class="text-[11px] font-bold mt-1 ${isSelected ? 'text-blush-soft' : 'text-terracotta'}">${v.soldOut ? 'Sold out' : `${formatPrice(itemPrice)} <span class="text-[9.5px] font-medium opacity-80">/ ${esc(itemUnit)}</span>`}</div>
+          <div class="px-0.5 flex-1 flex flex-col justify-between">
+            <div class="text-[10.5px] font-semibold leading-tight line-clamp-2 min-h-[26px]">${esc(v.name)}</div>
+            <div class="text-[10px] font-bold mt-1 ${isSelected ? 'text-blush-soft' : 'text-terracotta'}">${v.soldOut ? 'Sold out' : formatPrice(itemPrice)}</div>
           </div>
         `;
         btn.addEventListener('click', () => {
           selectedVariantId = v.id;
           renderDetailVariants(p);
+          const activeBtn = grid.querySelector('[data-selected="true"]');
+          if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         });
+        if (isSelected) btn.dataset.selected = 'true';
         grid.appendChild(btn);
       });
       lucide.createIcons();
