@@ -406,6 +406,8 @@
     // ============================================================
     const PRODUCT_IMAGES = {
       miniChoCake: 'images/minichoc.jpeg',
+      miniChocCheese: 'images/miniChocCheese.jpg',
+      miniChocDouble: 'images/miniChocDouble.jpg',
       puddingCaramel: 'images/puddingCaramel.jpeg',
       puddingJelly: 'images/pudding-jelly.jpeg',
       puddingCalit: 'images/puddingCalit.jpeg',
@@ -547,11 +549,40 @@
         category: 'bestsellers',
         soldOut: false,
         image: imgOrPlaceholder('miniChoCake', 'Mini ChoCake', '#7A3A26', '#B05A3C'),
-        description: 'Bite-sized moist chocolate cakes glazed with smooth milk chocolate ganache and topped with dark chocolate shavings. Comes in a box of 25 pcs.',
+        description: 'Bite-sized moist chocolate cakes in a box of 25 pcs — choose from Topping Choc, Cheese, or Choc Cheese.',
         badges: [
           { value: '25 PCS', label: 'SIZE' },
           { value: '24', label: 'STOCK' },
-          { value: 'TOP', label: 'RANK' }
+          { value: '3 FLAV', label: 'VARIETIES' }
+        ],
+        variants: [
+          {
+            id: 'topping-choc',
+            name: 'Topping Choc',
+            price: 30.00,
+            unit: '25 PCS',
+            min: 1,
+            image: imgOrPlaceholder('miniChoCake', 'Topping Choc', '#7A3A26', '#B05A3C'),
+            description: 'Bite-sized moist chocolate cakes glazed with smooth milk chocolate ganache and topped with dark chocolate shavings. Comes in a box of 25 pcs.'
+          },
+          {
+            id: 'cheese',
+            name: 'Cheese',
+            price: 30.00,
+            unit: '25 PCS',
+            min: 1,
+            image: imgOrPlaceholder('miniChocCheese', 'Cheese', '#87402A', '#FBF3EA'),
+            description: 'Bite-sized moist chocolate cakes crowned with creamy cheese frosting and dark chocolate sprinkles. Comes in a box of 25 pcs.'
+          },
+          {
+            id: 'choc-cheese',
+            name: 'Choc Cheese',
+            price: 30.00,
+            unit: '25 PCS',
+            min: 1,
+            image: imgOrPlaceholder('miniChocDouble', 'Choc Cheese', '#5C281A', '#E0A93F'),
+            description: 'Double indulgence — moist chocolate cakes layered with creamy cheese glaze and smooth milk chocolate ganache. Comes in a box of 25 pcs.'
+          }
         ]
       },
       {
