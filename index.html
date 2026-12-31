@@ -274,7 +274,7 @@
           <div id="detail-variants-grid" class="flex items-stretch gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5"></div>
         </div>
 
-        <div id="detail-pills" class="mt-3.5 grid grid-cols-4 gap-2"></div>
+        <div id="detail-pills" class="mt-3.5 grid grid-cols-3 gap-2"></div>
 
         <div class="mt-3.5 rounded-[18px] bg-cream/85 border border-espresso/8 p-3.5">
           <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-terracotta mb-1">Details &amp; Specs</p>
@@ -406,6 +406,7 @@
       puddingStrawberry: 'images/puddingStrawbeeryChoc.jpeg',
       puddingLychee: 'images/puding-milky-choc.jpeg',
       fruitPudCup: 'images/fruitPudCup.jpeg',
+      fruitPudWhole: 'images/fruitPudWhole.jpg',
     };
 
     const STORAGE_CACHE = 'sesudu_cache_v2';
@@ -482,9 +483,8 @@
         image: r.image ? (/^https?:\/\//i.test(r.image) ? r.image : 'images/' + encodeURIComponent(r.image)) : makeArtPlaceholder(esc((r.variant || r.name).trim()), '#7A3A26', '#B05A3C'),
         description: r.description || '',
         badges: [
-          { value: min > 1 ? min : unit, label: min > 1 ? 'MIN' : 'SIZE' },
+          { value: min > 1 ? `${min} ${unit}${min > 1 && !/s$/i.test(unit) ? 'S' : ''}` : unit, label: min > 1 ? 'MIN ORDER' : 'SIZE' },
           { value: soldOut ? 'OUT' : stock, label: 'STOCK' },
-          { value: r.lead || '-', label: 'LEAD' },
           { value: category.slice(0, 4).toUpperCase(), label: 'TYPE' }
         ]
       };
@@ -522,8 +522,8 @@
         parent.price = Math.min(parent.price, item.price);
         parent.maxPrice = Math.max(parent.maxPrice || parent.price, item.price);
         parent.soldOut = parent.variants.every(v => v.soldOut);
-        if (parent.badges && parent.badges[3]) {
-          parent.badges[3] = { value: `${parent.variants.length} FLAV`, label: 'TYPES' };
+        if (parent.badges && parent.badges.length) {
+          parent.badges[parent.badges.length - 1] = { value: `${parent.variants.length} FLAV`, label: 'VARIETIES' };
         }
       });
       return result;
@@ -543,7 +543,6 @@
         badges: [
           { value: '25 PCS', label: 'SIZE' },
           { value: '24', label: 'STOCK' },
-          { value: '24H', label: 'LEAD' },
           { value: 'TOP', label: 'RANK' }
         ]
       },
@@ -559,10 +558,9 @@
         image: imgOrPlaceholder('puddingStrawberry', 'Pudding Cup', '#8F452E', '#E8B9A6'),
         description: 'Chilled handcrafted mini pudding cups available in 9 delicious varieties (RM 1.20 & RM 1.50/cup). Minimum order 48 cups.',
         badges: [
-          { value: '48', label: 'MIN' },
+          { value: '48 CUPS', label: 'MIN ORDER' },
           { value: 'IN', label: 'STOCK' },
-          { value: '24H', label: 'LEAD' },
-          { value: '9 FLAV', label: 'TYPES' }
+          { value: '9 FLAV', label: 'VARIETIES' }
         ],
         variants: [
           {
@@ -660,10 +658,9 @@
         image: imgOrPlaceholder('fruitPudCup', 'Fruit Pudding', '#9C4C34', '#E0A93F'),
         description: 'Fresh assorted fruit pudding glazed with colourful seasonal fruits — available as Whole (RM 75) or 12 Cups set (RM 84).',
         badges: [
-          { value: '1', label: 'MIN' },
+          { value: '12 CUPS', label: 'SIZE' },
           { value: 'IN', label: 'STOCK' },
-          { value: '24H', label: 'LEAD' },
-          { value: '2 OPTS', label: 'TYPES' }
+          { value: '2 OPTS', label: 'OPTIONS' }
         ],
         variants: [
           {
@@ -681,7 +678,7 @@
             price: 75.00,
             unit: 'WHOLE',
             min: 1,
-            image: makeArtPlaceholder('Fruit Pudding Whole', '#7A3A26', '#F4CFC6'),
+            image: imgOrPlaceholder('fruitPudWhole', 'Fruit Pudding Whole', '#7A3A26', '#F4CFC6'),
             description: 'Whole handcrafted fruit pudding glazed with fresh colourful fruits, ideal for celebrations.'
           }
         ]
@@ -1007,7 +1004,7 @@
       document.getElementById('detail-image').src = active.image || p.image;
       document.getElementById('detail-desc').textContent = active.description || p.description || 'Tap WhatsApp to chat with us for full specifications and availability.';
       document.getElementById('detail-price').textContent = formatPrice(vPrice);
-      document.getElementById('detail-unit').textContent = `/ ${vUnit}${vMin > 1 ? ' · min ' + vMin : ''}`;
+      document.getElementById('detail-unit').textContent = `/ ${vUnit}${vMin > 1 ? ' · min order ' + vMin : ''}`;
       document.getElementById('detail-qty-val').textContent = detailQty;
       subEl.textContent = `Selected: ${active.name}${active.soldOut ? ' (Sold out)' : ''}`;
 
@@ -1016,11 +1013,14 @@
       document.getElementById('btn-detail-wa').classList.toggle('hidden', isSoldOut);
       document.getElementById('detail-qty-wrap').classList.toggle('hidden', isSoldOut);
 
-      const pills = p.badges.map((b, idx) => {
-        if (idx === 0) return { value: vMin > 1 ? String(vMin) : vUnit, label: vMin > 1 ? 'MIN' : 'SIZE' };
-        if (b.label === 'STOCK') return { value: active.soldOut ? 'OUT' : (active.stock || b.value), label: 'STOCK' };
-        return b;
-      });
+      const minValLabel = vMin > 1 ? `${vMin} ${vUnit}${!/s$/i.test(vUnit) ? 'S' : ''}` : vUnit;
+      const pills = p.badges
+        .filter(b => b.label !== 'LEAD')
+        .map((b, idx) => {
+          if (idx === 0) return { value: minValLabel, label: vMin > 1 ? 'MIN ORDER' : 'SIZE' };
+          if (b.label === 'STOCK') return { value: active.soldOut ? 'OUT' : (active.stock || b.value), label: 'STOCK' };
+          return b;
+        });
       document.getElementById('detail-pills').innerHTML = pills.map(b => `
         <div class="rounded-2xl bg-cream/90 border border-terracotta/12 py-2.5 px-1.5 flex flex-col items-center text-center shadow-sm">
           <div class="text-[12.5px] font-bold text-espresso leading-tight">${esc(b.value)}</div>
@@ -1079,7 +1079,7 @@
       document.getElementById('detail-title').textContent = p.name;
       document.getElementById('detail-desc').textContent = p.description || 'Tap WhatsApp to chat with us for full specifications and availability.';
       document.getElementById('detail-price').textContent = formatPrice(p.price);
-      document.getElementById('detail-unit').textContent = `/ ${p.unit || 'unit'}${p.min > 1 ? ' · min ' + p.min : ''}`;
+      document.getElementById('detail-unit').textContent = `/ ${p.unit || 'unit'}${p.min > 1 ? ' · min order ' + p.min : ''}`;
       document.getElementById('detail-qty-val').textContent = detailQty;
 
       const catObj = CATEGORIES.find(c => c.id === p.category);
@@ -1090,7 +1090,12 @@
       document.getElementById('btn-detail-wa').classList.toggle('hidden', p.soldOut);
       document.getElementById('detail-qty-wrap').classList.toggle('hidden', p.soldOut);
 
-      const pills = p.badges;
+      const pills = p.badges
+        .filter(b => b.label !== 'LEAD')
+        .map((b, idx) => {
+          if (idx === 0 && p.min > 1) return { value: `${p.min} ${p.unit}${!/s$/i.test(p.unit) ? 'S' : ''}`, label: 'MIN ORDER' };
+          return b;
+        });
       document.getElementById('detail-pills').innerHTML = pills.map(b => `
         <div class="rounded-2xl bg-cream/90 border border-terracotta/12 py-2.5 px-1.5 flex flex-col items-center text-center shadow-sm">
           <div class="text-[12.5px] font-bold text-espresso leading-tight">${esc(b.value)}</div>
