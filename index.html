@@ -471,6 +471,7 @@
         price,
         unit,
         category,
+        stock,
         soldOut,
         image: r.image ? (/^https?:\/\//i.test(r.image) ? r.image : 'images/' + encodeURIComponent(r.image)) : makeArtPlaceholder(esc(r.name), '#7A3A26', '#B05A3C'),
         description: r.description || '',
@@ -502,12 +503,16 @@
           id: item.variantName.toLowerCase().replace(/\s+/g, '-'),
           name: item.variantName,
           price: item.price,
+          stock: item.stock || 'IN',
           soldOut: item.soldOut,
           image: item.image,
           description: item.description
         });
         parent.price = Math.min(parent.price, item.price);
         parent.soldOut = parent.variants.every(v => v.soldOut);
+        if (parent.badges && parent.badges[3]) {
+          parent.badges[3] = { value: `${parent.variants.length} FLAV`, label: 'TYPES' };
+        }
       });
       return result;
     }
@@ -666,7 +671,15 @@
       if (SHEET_PRODUCTS_URL) {
         try {
           products = groupSheetProducts((await fetchRows(SHEET_PRODUCTS_URL)).map(toProduct).filter(Boolean));
-          cart = cart.filter(c => products.some(p => p.id === c.id && !p.soldOut));
+          cart = cart.filter(c => {
+            const p = products.find(x => x.id === c.id && !x.soldOut);
+            if (!p) return false;
+            if (c.variantId && p.variants) {
+              const v = p.variants.find(x => x.id === c.variantId);
+              return Boolean(v && !v.soldOut);
+            }
+            return true;
+          });
           cart.forEach(c => { c.qty = Math.max(c.qty, products.find(p => p.id === c.id).min); });
           saveState();
           storeJSON(STORAGE_CACHE, { store, products });
@@ -880,7 +893,24 @@
       document.getElementById('detail-image').src = active.image || p.image;
       document.getElementById('detail-desc').textContent = active.description || p.description || 'Tap WhatsApp to chat with us for full specifications and availability.';
       document.getElementById('detail-price').textContent = formatPrice(typeof active.price === 'number' ? active.price : p.price);
-      subEl.textContent = `Selected: ${active.name}`;
+      subEl.textContent = `Selected: ${active.name}${active.soldOut ? ' (Sold out)' : ''}`;
+
+      const isSoldOut = Boolean(p.soldOut || active.soldOut);
+      document.getElementById('btn-detail-add').classList.toggle('hidden', isSoldOut);
+      document.getElementById('btn-detail-wa').classList.toggle('hidden', isSoldOut);
+      document.getElementById('detail-qty-wrap').classList.toggle('hidden', isSoldOut);
+
+      const pills = p.badges.map(b => (
+        b.label === 'STOCK'
+          ? { value: active.soldOut ? 'OUT' : (active.stock || b.value), label: 'STOCK' }
+          : b
+      ));
+      document.getElementById('detail-pills').innerHTML = pills.map(b => `
+        <div class="rounded-2xl bg-cream/90 border border-terracotta/12 py-2.5 px-1.5 flex flex-col items-center text-center shadow-sm">
+          <div class="text-[12.5px] font-bold text-espresso leading-tight">${esc(b.value)}</div>
+          <span class="mt-1 text-[9px] font-bold uppercase tracking-wider text-terracotta/80">${b.label}</span>
+        </div>
+      `).join('');
 
       grid.innerHTML = '';
       p.variants.forEach(v => {
@@ -921,7 +951,8 @@
       const p = products.find(x => x.id === id);
       if (!p) return;
       selectedProductId = id;
-      selectedVariantId = p.variants && p.variants.length ? p.variants[0].id : null;
+      const firstAvail = p.variants && p.variants.length ? (p.variants.find(v => !v.soldOut) || p.variants[0]) : null;
+      selectedVariantId = firstAvail ? firstAvail.id : null;
       detailQty = p.min || 1;
 
       document.getElementById('detail-image').src = p.image;

@@ -36,6 +36,7 @@ Buka https://app.netlify.com/drop, daftar, dan drag folder `sesudu`.
 | Sorok produk | `show` = `no` |
 | Kategori | `bestsellers`, `new`, `bundles`, `featured` |
 | Minimum order | Isi kolum `min`, contoh `48` (kosong = 1) |
+| Gabung variety dalam 1 kad | Guna `name` yang sama (cth. `Pudding Cup`) dan isi kolum `variant` (cth. `Strawberry Choc`, `Milky Choc`) |
 
 Perubahan biasanya muncul dalam beberapa minit. Refresh website untuk tengok.
 
