@@ -400,10 +400,6 @@
       puddingMilkyChoc: 'images/pudding-milky-choc.jpeg',
       puddingJelly: 'images/pudding-jelly.jpeg',
       puddingLychee: 'images/puding-milky-choc.jpeg',
-      velvetCocoa: '',
-      roseCaramel: '',
-      mochaReserve: '',
-      blushClassic: '',
     };
 
     const STORAGE_CACHE = 'sesudu_cache_v2';
@@ -580,74 +576,6 @@
             description: 'Soft, creamy milk pudding topped with sweet, juicy lychee slices. Minimum order 48 cups.'
           }
         ]
-      },
-      {
-        id: 'velvet cocoa',
-        name: 'Velvet Cocoa',
-        price: 18.50,
-        unit: '6 PCS',
-        min: 1,
-        category: 'new',
-        soldOut: false,
-        image: imgOrPlaceholder('velvetCocoa', 'Velvet Cocoa', '#8F452E', '#E0A93F'),
-        description: 'Signature rich selection crafted in small batches with premium quality ingredients and elegant gift-ready finishing.',
-        badges: [
-          { value: '6 PCS', label: 'SIZE' },
-          { value: '18', label: 'STOCK' },
-          { value: '1 DAY', label: 'LEAD' },
-          { value: 'NEW', label: 'TYPE' }
-        ]
-      },
-      {
-        id: 'rose caramel',
-        name: 'Rose Caramel',
-        price: 15.80,
-        unit: '6 PCS',
-        min: 1,
-        category: 'new',
-        soldOut: false,
-        image: imgOrPlaceholder('roseCaramel', 'Rose Caramel', '#B05A3C', '#F2C6BE'),
-        description: 'Warm, balanced, and visually striking. Perfect for gifting, celebrations, or treating yourself today.',
-        badges: [
-          { value: '6 PCS', label: 'SIZE' },
-          { value: '18', label: 'STOCK' },
-          { value: '1 DAY', label: 'LEAD' },
-          { value: 'NEW', label: 'TYPE' }
-        ]
-      },
-      {
-        id: 'mocha reserve',
-        name: 'Mocha Reserve',
-        price: 32.00,
-        unit: 'BOX / 12',
-        min: 1,
-        category: 'bundles',
-        soldOut: false,
-        image: imgOrPlaceholder('mochaReserve', 'Mocha Reserve', '#8F452E', '#E0A93F'),
-        description: 'Our best-value bundle curated for sharing. Includes custom packaging and optional handwritten note card.',
-        badges: [
-          { value: '12 PCS', label: 'SIZE' },
-          { value: '10', label: 'STOCK' },
-          { value: '2 DAY', label: 'LEAD' },
-          { value: 'SAVE', label: 'DEAL' }
-        ]
-      },
-      {
-        id: 'blush classic',
-        name: 'Blush Classic',
-        price: 24.00,
-        unit: '1 SET',
-        min: 1,
-        category: 'featured',
-        soldOut: false,
-        image: imgOrPlaceholder('blushClassic', 'Blush Classic', '#7A3A26', '#F2C6BE'),
-        description: 'Timeless bestseller from our main collection. Tap "Order" or add to your bag to confirm availability directly via WhatsApp.',
-        badges: [
-          { value: '1 SET', label: 'SIZE' },
-          { value: '15', label: 'STOCK' },
-          { value: 'SAME', label: 'DAY' },
-          { value: 'VIP', label: 'PICK' }
-        ]
       }
     ];
 
@@ -655,7 +583,7 @@
     const cached = loadJSON(STORAGE_CACHE, null);
     let store = (cached && cached.store) || DEFAULT_STORE;
     let products = SHEET_PRODUCTS_URL ? ((cached && cached.products) || []) : SAMPLE_PRODUCTS;
-    let cart = loadJSON(STORAGE_CART, []);
+    let cart = loadJSON(STORAGE_CART, []).filter(c => products.some(p => p.id === c.id && !p.soldOut));
     let activeCategory = 'all';
     let selectedProductId = null;
     let selectedVariantId = null;
@@ -747,7 +675,7 @@
           if (!products.length) showToast('Menu could not load. Please refresh.');
         }
       }
-      syncStoreUI(); renderProducts(); syncCartBadges(); renderCartDrawer();
+      syncStoreUI(); renderCategories(); renderProducts(); syncCartBadges(); renderCartDrawer();
     }
 
     function formatPrice(val) {
@@ -826,7 +754,11 @@
     function renderCategories() {
       const container = document.getElementById('category-list');
       container.innerHTML = '';
-      CATEGORIES.forEach(cat => {
+      const visibleCategories = CATEGORIES.filter(cat =>
+        cat.id === 'all' || products.some(p => p.category === cat.id)
+      );
+      if (!visibleCategories.some(c => c.id === activeCategory)) activeCategory = 'all';
+      visibleCategories.forEach(cat => {
         const isActive = cat.id === activeCategory;
         const btn = document.createElement('button');
         btn.className = `tap-scale shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11.5px] font-semibold tracking-wide transition-all focus:outline-none ${
