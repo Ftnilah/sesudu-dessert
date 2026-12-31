@@ -207,8 +207,8 @@
               <a id="footer-ig-link" href="#" target="_blank" rel="noopener" class="tap-scale w-10 h-10 rounded-full bg-cream border border-espresso/10 text-espresso hover:bg-peach flex items-center justify-center shadow-sm" title="Instagram">
                 <i data-lucide="instagram" class="w-4 h-4"></i>
               </a>
-              <a id="footer-fb-link" href="#" target="_blank" rel="noopener" class="tap-scale w-10 h-10 rounded-full bg-cream border border-espresso/10 text-espresso hover:bg-peach flex items-center justify-center shadow-sm" title="Facebook">
-                <i data-lucide="facebook" class="w-4 h-4"></i>
+              <a id="footer-th-link" href="#" target="_blank" rel="noopener" class="tap-scale w-10 h-10 rounded-full bg-cream border border-espresso/10 text-espresso hover:bg-peach flex items-center justify-center shadow-sm" title="Threads">
+                <i data-lucide="at-sign" class="w-4 h-4"></i>
               </a>
             </div>
             <p class="mt-3 text-[10.5px] text-espresso/45 font-medium">Sesudu Dessert · Made with love</p>
@@ -357,9 +357,9 @@
                 <i data-lucide="music-2" class="w-3.5 h-3.5 text-terracotta"></i>
                 <span>TikTok</span>
               </a>
-              <a id="cart-fb-btn" href="#" target="_blank" rel="noopener" class="tap-scale py-2.5 px-2 rounded-xl bg-blush-mist border border-espresso/8 hover:bg-blush-soft text-espresso text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="facebook" class="w-3.5 h-3.5 text-terracotta"></i>
-                <span>Facebook</span>
+              <a id="cart-th-btn" href="#" target="_blank" rel="noopener" class="tap-scale py-2.5 px-2 rounded-xl bg-blush-mist border border-espresso/8 hover:bg-blush-soft text-espresso text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="at-sign" class="w-3.5 h-3.5 text-terracotta"></i>
+                <span>Threads</span>
               </a>
             </div>
           </div>
@@ -413,7 +413,7 @@
       whatsapp: '60102789688',
       instagram: 'sesudu.dessert',
       tiktok: 'https://www.tiktok.com/@sesudu.dessert?_r=1&_t=ZS-9CeUoNh7JZs',
-      facebook: 'sesudu.dessert',
+      threads: 'sesudu.dessert',
     };
 
     const CATEGORIES = [
@@ -731,8 +731,8 @@
       const igHref = `https://instagram.com/${(store.instagram || '').replace(/^@/, '')}`;
       const ttRaw = (store.tiktok || '').trim();
       const ttHref = ttRaw.startsWith('http') ? ttRaw : `https://tiktok.com/@${ttRaw.replace(/^@/, '')}`;
-      const fbRaw = (store.facebook || '').trim();
-      const fbHref = fbRaw.startsWith('http') ? fbRaw : `https://facebook.com/${fbRaw.replace(/^@/, '')}`;
+      const thRaw = (store.threads || '').trim();
+      const thHref = thRaw.startsWith('http') ? thRaw : `https://www.threads.net/@${thRaw.replace(/^@/, '')}`;
       const waGeneral = buildWhatsAppUrl(`Hi ${store.name}! I'm interested in your collection.`);
 
       // Logo
@@ -744,7 +744,7 @@
       }
 
       // Toggle social buttons based on presence
-      [['ig', store.instagram], ['tt', store.tiktok], ['fb', store.facebook]].forEach(([k, v]) => {
+      [['ig', store.instagram], ['tt', store.tiktok], ['th', store.threads]].forEach(([k, v]) => {
         ['footer', 'cart'].forEach(area => {
           const el = document.getElementById(`${area}-${k}-link`) || document.getElementById(`${area}-${k}-btn`);
           if (el) el.classList.toggle('hidden', !v);
@@ -754,13 +754,13 @@
       document.getElementById('footer-phone-link').href = telHref;
       document.getElementById('footer-wa-link').href = waGeneral;
       document.getElementById('footer-ig-link').href = igHref;
-      document.getElementById('footer-fb-link').href = fbHref;
+      document.getElementById('footer-th-link').href = thHref;
 
       document.getElementById('cart-phone-btn').href = telHref;
       document.getElementById('cart-phone-label').textContent = `Call ${store.phone}`;
       document.getElementById('cart-ig-btn').href = igHref;
       document.getElementById('cart-tt-btn').href = ttHref;
-      document.getElementById('cart-fb-btn').href = fbHref;
+      document.getElementById('cart-th-btn').href = thHref;
       document.getElementById('cart-wa-btn').href = buildWhatsAppUrl(buildCartWhatsAppMessage());
     }
 
